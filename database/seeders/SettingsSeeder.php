@@ -10,9 +10,10 @@ class SettingsSeeder extends Seeder
     public function run(): void
     {
         $values = [
-            ['school.name', 'SMA Negeri 1 Contoh', 'school', 'string'],
-            ['school.npsn', '12345678', 'school', 'string'],
-            ['school.address', 'Jl. Pendidikan No. 1, Kota Contoh', 'school', 'string'],
+            ['school.name', 'SMA Negeri 1 Takalar', 'school', 'string'],
+            ['school.npsn', '40301548', 'school', 'string'],
+            ['school.address', 'Jl. Tikolla Dg. Leo, Pattallassang, Kab. Takalar, Sulawesi Selatan 92212', 'school', 'string'],
+            ['school.map_query', 'SMA Negeri 1 Takalar, Jl. Tikolla Dg. Leo, Pattallassang, Takalar', 'school', 'string'],
             ['school.timezone', 'Asia/Jakarta', 'school', 'string'],
             ['school.whatsapp_number', '6281234567890', 'school', 'string'],
             ['school.service_hours', 'Senin–Jumat 08.00–15.00', 'school', 'string'],

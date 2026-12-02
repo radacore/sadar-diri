@@ -10,9 +10,12 @@ use Illuminate\Support\Facades\Cache;
 class SettingsService
 {
     public const DEFAULTS = [
-        'school.name' => ['SMA Negeri 1 Contoh', 'school', 'string'],
-        'school.npsn' => ['12345678', 'school', 'string'],
-        'school.address' => ['Jl. Pendidikan No. 1, Kota Contoh', 'school', 'string'],
+        'school.name' => ['SMA Negeri 1 Takalar', 'school', 'string'],
+        'school.npsn' => ['40301548', 'school', 'string'],
+        'school.address' => ['Jl. Tikolla Dg. Leo, Pattallassang, Kab. Takalar, Sulawesi Selatan 92212', 'school', 'string'],
+        'school.phone' => [null, 'school', 'string'],
+        'school.email' => [null, 'school', 'string'],
+        'school.map_query' => ['SMA Negeri 1 Takalar, Jl. Tikolla Dg. Leo, Pattallassang, Takalar', 'school', 'string'],
         'school.logo_path' => [null, 'school', 'string'],
         'school.favicon_path' => [null, 'school', 'string'],
         'school.timezone' => ['Asia/Jakarta', 'school', 'string'],
@@ -118,6 +121,9 @@ class SettingsService
             'name' => $this->get('school.name'),
             'npsn' => $this->get('school.npsn'),
             'address' => $this->get('school.address'),
+            'phone' => $this->get('school.phone'),
+            'email' => $this->get('school.email'),
+            'map_query' => $this->get('school.map_query'),
             'timezone' => $this->get('school.timezone'),
             'whatsapp_number' => $this->get('school.whatsapp_number'),
             'service_hours' => $this->get('school.service_hours'),

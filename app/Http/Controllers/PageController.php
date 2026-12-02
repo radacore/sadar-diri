@@ -25,7 +25,10 @@ class PageController extends Controller
             'student' => redirect('/siswa/beranda'),
             'counselor' => redirect('/bk/dashboard'),
             'superadmin' => redirect('/admin/dashboard'),
-            default => redirect('/masuk'),
+            // Tamu melihat homepage publik (gambaran aplikasi + form masuk).
+            default => Inertia::render('Home', [
+                'school' => $this->settings->school(),
+            ]),
         };
     }
 

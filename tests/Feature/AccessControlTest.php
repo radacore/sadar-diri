@@ -66,10 +66,20 @@ class AccessControlTest extends TestCase
         return [$class, $students];
     }
 
-    public function test_guests_are_redirected_to_login(): void
+    public function test_guests_see_public_homepage_and_login_page(): void
     {
-        $this->get('/')->assertRedirect('/masuk');
+        $this->get('/')
+            ->assertOk()
+            ->assertInertia(fn ($page) => $page->component('Home')->has('school.name'));
         $this->get('/masuk')->assertOk();
+        $this->get('/siswa/beranda')->assertRedirect('/masuk');
+    }
+
+    public function test_signed_in_users_skip_homepage(): void
+    {
+        $student = $this->user('student', '2024001');
+
+        $this->actingAs($student)->get('/')->assertRedirect('/siswa/beranda');
     }
 
     public function test_students_cannot_reach_counselor_or_admin_endpoints(): void
@@ -136,5 +146,41 @@ class AccessControlTest extends TestCase
             ->withSession(['two_factor_passed' => true])
             ->getJson('/api/admin/users')
             ->assertOk();
+    }
+
+    public function test_homepage_shows_school_identity_and_contact_from_settings(): void
+    {
+        $this->get('/')
+            ->assertOk()
+            ->assertInertia(fn ($page) => $page
+                ->component('Home')
+                ->where('school.name', 'SMA Negeri 1 Takalar')
+                ->where('school.npsn', '40301548')
+                ->has('school.map_query')
+                ->has('school.phone')
+                ->has('school.email'));
+    }
+
+    public function test_admin_school_settings_are_validated_and_limited_to_known_keys(): void
+    {
+        $admin = $this->user('superadmin', 'admin');
+        $request = fn (array $school) => $this->actingAs($admin)
+            ->withSession(['two_factor_passed' => true])
+            ->putJson('/api/admin/settings', ['school' => $school]);
+
+        $request(['email' => 'bukan-email'])->assertUnprocessable()->assertJsonValidationErrors('school.email');
+
+        $request([
+            'phone' => '(0418) 21104',
+            'email' => 'sekolah@example.test',
+            'map_query' => '-5.4347,119.4350',
+            'logo_path' => 'tidak-boleh.png',
+        ])->assertOk();
+
+        $school = app(\App\Services\SettingsService::class)->school();
+        $this->assertSame('(0418) 21104', $school['phone']);
+        $this->assertSame('sekolah@example.test', $school['email']);
+        $this->assertSame('-5.4347,119.4350', $school['map_query']);
+        $this->assertNull(app(\App\Services\SettingsService::class)->get('school.logo_path'));
     }
 }

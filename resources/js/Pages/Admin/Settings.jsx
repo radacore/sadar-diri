@@ -48,6 +48,9 @@ export default function Settings() {
                     name: settings.school.name,
                     npsn: settings.school.npsn,
                     address: settings.school.address,
+                    phone: settings.school.phone ?? '',
+                    email: settings.school.email ?? '',
+                    map_query: settings.school.map_query ?? '',
                     timezone: settings.school.timezone,
                     service_hours: settings.school.service_hours,
                 },
@@ -85,6 +88,17 @@ export default function Settings() {
                             </div>
                             <Field label="Alamat" htmlFor="address">
                                 <Input id="address" value={settings.school.address ?? ''} onChange={(event) => setSettings({ ...settings, school: { ...settings.school, address: event.target.value } })} />
+                            </Field>
+                            <div className="grid grid-cols-2 gap-3">
+                                <Field label="Telepon sekolah" htmlFor="phone" hint="Tampil di bagian Kontak homepage.">
+                                    <Input id="phone" value={settings.school.phone ?? ''} onChange={(event) => setSettings({ ...settings, school: { ...settings.school, phone: event.target.value } })} />
+                                </Field>
+                                <Field label="Email sekolah" htmlFor="school-email" hint="Tampil di bagian Kontak homepage.">
+                                    <Input id="school-email" type="email" value={settings.school.email ?? ''} onChange={(event) => setSettings({ ...settings, school: { ...settings.school, email: event.target.value } })} />
+                                </Field>
+                            </div>
+                            <Field label="Lokasi peta" htmlFor="map_query" hint="Nama tempat, alamat, atau koordinat (mis. -5.4347,119.4350) untuk Google Maps di homepage.">
+                                <Input id="map_query" value={settings.school.map_query ?? ''} onChange={(event) => setSettings({ ...settings, school: { ...settings.school, map_query: event.target.value } })} />
                             </Field>
                             <Field label="Nomor WhatsApp layanan BK" htmlFor="wa" hint="Format internasional tanpa tanda plus, mis. 6281234567890.">
                                 <Input id="wa" value={settings.school.whatsapp_number ?? ''} onChange={(event) => setSettings({ ...settings, school: { ...settings.school, whatsapp_number: event.target.value } })} />

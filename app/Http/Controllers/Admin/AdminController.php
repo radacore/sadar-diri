@@ -101,7 +101,24 @@ class AdminController extends Controller
             'consent_version' => ['nullable', 'string', 'max:20'],
             'feature' => ['nullable', 'array'],
             'school' => ['nullable', 'array'],
+            'school.name' => ['sometimes', 'required', 'string', 'max:190'],
+            'school.npsn' => ['sometimes', 'nullable', 'string', 'max:20'],
+            'school.address' => ['sometimes', 'nullable', 'string', 'max:255'],
+            'school.phone' => ['sometimes', 'nullable', 'string', 'max:30'],
+            'school.email' => ['sometimes', 'nullable', 'email', 'max:190'],
+            'school.map_query' => ['sometimes', 'nullable', 'string', 'max:255'],
+            'school.timezone' => ['sometimes', 'nullable', 'timezone'],
+            'school.service_hours' => ['sometimes', 'nullable', 'string', 'max:190'],
+        ], [
+            'school.email.email' => 'Email sekolah tidak valid.',
+            'school.name.required' => 'Nama sekolah wajib diisi.',
+            'school.timezone.timezone' => 'Zona waktu tidak dikenal, mis. Asia/Makassar.',
         ]);
+
+        // Hanya kunci identitas sekolah yang dikenal yang boleh diubah lewat form ini.
+        $data['school'] = array_intersect_key($data['school'] ?? [], array_flip([
+            'name', 'npsn', 'address', 'phone', 'email', 'map_query', 'timezone', 'service_hours',
+        ]));
 
         $values = [];
 

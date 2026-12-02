@@ -821,10 +821,79 @@
     }
 }
 
+/* ============================================
+   HOMEPAGE PUBLIK
+   Elemen .sd-reveal tersembunyi sampai masuk viewport, lalu Home.jsx
+   menambahkan .is-visible (IntersectionObserver). Jeda per elemen lewat
+   variabel --reveal-delay. .sd-lift = kartu yang terangkat saat hover.
+   Bayangan sengaja ditulis di sini (bukan utilitas shadow/ring Tailwind)
+   karena utilitas menang atas layer components dan akan menimpa hover.
+   ============================================ */
+@keyframes sd-arrow-nudge {
+    0%, 100% { transform: translateX(0); }
+    50% { transform: translateX(5px); }
+}
+
+@keyframes sd-hero-zoom {
+    from { transform: scale(1.08); }
+    to { transform: scale(1); }
+}
+
+@layer components {
+    .sd-lift {
+        box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05);
+        transition: translate 280ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 280ms ease, background-color 280ms ease, border-color 280ms ease;
+    }
+
+    .sd-lift:hover {
+        translate: 0 -6px;
+        box-shadow: 0 26px 46px -26px rgba(76, 35, 92, 0.55);
+    }
+
+    .sd-reveal {
+        opacity: 0;
+        transform: translateY(32px);
+        transition:
+            opacity 750ms cubic-bezier(0.16, 1, 0.3, 1) var(--reveal-delay, 0ms),
+            transform 750ms cubic-bezier(0.16, 1, 0.3, 1) var(--reveal-delay, 0ms),
+            translate 280ms cubic-bezier(0.16, 1, 0.3, 1),
+            box-shadow 280ms ease,
+            background-color 280ms ease,
+            border-color 280ms ease;
+    }
+
+    .sd-reveal-left { transform: translateX(-36px); }
+    .sd-reveal-right { transform: translateX(36px); }
+    .sd-reveal-zoom { transform: scale(0.94); }
+
+    .sd-reveal.is-visible {
+        opacity: 1;
+        transform: none;
+    }
+
+    .sd-flow-arrow {
+        animation: sd-arrow-nudge 1.6s ease-in-out infinite;
+    }
+
+    .sd-hero-img {
+        animation: sd-hero-zoom 1800ms cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+}
+
 @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after {
         animation-duration: 0.01ms !important;
         transition-duration: 0.01ms !important;
+    }
+
+    .sd-reveal {
+        opacity: 1;
+        transform: none;
+    }
+
+    .sd-flow-arrow,
+    .sd-hero-img {
+        animation: none;
     }
 }
 
