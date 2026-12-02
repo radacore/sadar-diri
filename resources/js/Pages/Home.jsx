@@ -15,8 +15,8 @@ const AUDIENCES = [
     {
         who: 'Untuk siswa',
         icon: 'user',
-        body: 'Satu tempat untuk mengenal diri, sehingga perkembangan siswa terlihat utuh dan tidak tercecer.',
-        points: ['Mengekspresikan emosi lewat jurnal', 'Merefleksikan pengalaman sepekan', 'Menyimpan bukti prestasi', 'Menyusun target dan rencana masa depan'],
+        body: 'Ruang aman untuk mengenali diri dan memahami perkembangan siswa secara utuh.',
+        points: ['Mengekspresikan emosi lewat jurnal', 'Merefleksikan pengalaman sepekan', 'Mendokumentasikan prestasi dan pencapaian', 'Menyusun target dan rencana masa depan'],
     },
     {
         who: 'Untuk Guru BK',
@@ -109,7 +109,7 @@ const ACCESS = [
 const SAFEGUARDS = [
     'Isi jurnal, refleksi, dan catatan konseling disimpan terenkripsi.',
     'Setiap akses Guru BK ke data siswa tercatat dan dapat dilihat siswa.',
-    'Laporan sekolah hanya berupa angka gabungan; kelas di bawah 10 siswa tidak ditampilkan.',
+    'Laporan untuk sekolah hanya berupa angka rekap, tanpa nama dan isi data siswa.',
     'Siswa dapat mencabut persetujuan; fitur terkait langsung tertutup.',
     'Data alumni dianonimkan setelah masa simpan berakhir.',
 ];
@@ -369,17 +369,22 @@ export default function Home({ school }) {
 
                 <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 py-14 sm:px-6 lg:grid-cols-[1fr_400px] lg:py-24">
                     <div className="text-white">
-                        <p className="sd-reveal sd-reveal-left inline-flex items-center gap-2 rounded-full bg-white/15 px-3 py-1 text-[12px] font-semibold uppercase tracking-[0.14em]">
+                        <p className="sd-reveal sd-reveal-left flex items-center gap-2.5 text-[13px] font-semibold tracking-[0.02em] text-[#f3e3f8] sm:text-[14px]">
+                            <span className="h-px w-6 shrink-0 bg-[#e9d3f0]" aria-hidden="true" />
+                            Inovasi Layanan Bimbingan dan Konseling
+                        </p>
+                        <p className="sd-reveal sd-reveal-left mt-2.5 inline-flex items-center gap-2 rounded-full bg-white/15 px-3 py-1 text-[12px] font-semibold uppercase tracking-[0.14em]" style={delay(60)}>
                             {schoolName}
                         </p>
                         <h1 className="sd-reveal sd-reveal-left mt-5 text-[44px] font-extrabold leading-none tracking-tight sm:text-[60px]" style={delay(100)}>
                             SADAR DIRI
                         </h1>
-                        <p className="sd-reveal sd-reveal-left mt-3 max-w-xl text-[19px] font-semibold leading-snug text-white/95 sm:text-[22px]" style={delay(200)}>
-                            Sistem Informasi dan Portofolio Diri Siswa {schoolName}
+                        {/* Satu baris di semua ukuran layar: ukuran huruf menyesuaikan lebar layar. */}
+                        <p className="sd-reveal sd-reveal-left mt-3 whitespace-nowrap text-[clamp(13px,4.3vw,22px)] font-semibold leading-snug text-white/95" style={delay(200)}>
+                            Sistem Informasi dan Portofolio Diri Siswa
                         </p>
                         <p className="sd-reveal sd-reveal-left mt-4 max-w-xl text-[15px] leading-relaxed text-white/80" style={delay(300)}>
-                            Ruang aman bagi siswa untuk mengenali emosi, merefleksikan pengalaman, mencatat prestasi, dan
+                            Ruang aman bagi siswa untuk mengenali emosi, merefleksikan pengalaman, mendokumentasikan prestasi, dan
                             menyusun rencana, didampingi Guru BK.
                         </p>
                         <div className="sd-reveal sd-reveal-left mt-7 flex flex-wrap gap-3" style={delay(400)}>
@@ -416,8 +421,8 @@ export default function Home({ school }) {
                     <div className="mx-auto grid max-w-6xl gap-10 lg:grid-cols-[1fr_1.05fr] lg:gap-12">
                         <div className="flex flex-col">
                             <SectionHeading eyebrow="Tentang" title="Apa itu SADAR DIRI?">
-                                Aplikasi web sekolah yang menjadi ruang siswa untuk mengenal dirinya, sekaligus alat bagi Guru BK
-                                untuk mendampingi siswa lebih dini.
+                                Aplikasi Web Sekolah (platform digital BK) yang menjadi media pendukung kesejahteraan psikologis
+                                siswa, sekaligus alat pendokumentasian dan monitoring perkembangan siswa oleh Guru BK.
                             </SectionHeading>
 
                             <div className="mt-8 grid flex-1 gap-4 sm:grid-cols-2">
@@ -624,8 +629,7 @@ export default function Home({ school }) {
                 <section id="privasi" className="scroll-mt-24 bg-[#2b1a33] px-4 py-16 text-white sm:px-6 sm:py-20">
                     <div className="mx-auto max-w-6xl">
                         <SectionHeading eyebrow="Privasi" title="Siapa dapat melihat data siswa" tone="dark">
-                            Bagian ini juga ditujukan untuk orang tua, agar tahu apa yang diisi anak di aplikasi dan siapa
-                            yang dapat membacanya.
+                            Data yang diisi siswa hanya dapat dibaca oleh pihak yang berwenang, sesuai perannya masing-masing.
                         </SectionHeading>
 
                         <div className="mt-10 grid gap-4 md:grid-cols-3">
@@ -664,7 +668,7 @@ export default function Home({ school }) {
                 <section id="kontak" className="scroll-mt-24 px-4 py-16 sm:px-6 sm:py-20">
                     <div className="mx-auto max-w-6xl">
                         <SectionHeading eyebrow="Kontak" title="Kontak dan lokasi sekolah">
-                            Untuk pertanyaan tentang akun atau penggunaan SADAR DIRI, hubungi Guru BK atau tata usaha sekolah.
+                            Untuk pertanyaan tentang akun atau penggunaan SADAR DIRI, hubungi Guru BK atau pimpinan sekolah.
                         </SectionHeading>
 
                         <div className="mt-10 grid gap-5 lg:grid-cols-[380px_1fr]">
