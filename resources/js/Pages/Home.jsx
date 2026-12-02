@@ -26,15 +26,6 @@ const AUDIENCES = [
     },
 ];
 
-const RYFF_DIMENSIONS = [
-    { name: 'Penerimaan diri', icon: 'user', body: 'Menerima kelebihan dan kekurangan diri.', via: 'Profil Diri' },
-    { name: 'Relasi positif', icon: 'users', body: 'Membangun hubungan hangat dengan orang lain.', via: 'Jurnal Emosi' },
-    { name: 'Kemandirian', icon: 'key', body: 'Menentukan sikap dan keputusan sendiri.', via: 'Ruang Refleksi' },
-    { name: 'Penguasaan lingkungan', icon: 'settings', body: 'Mengelola diri dan tuntutan sehari-hari.', via: 'Jurnal Emosi' },
-    { name: 'Tujuan hidup', icon: 'target', body: 'Punya arah dan makna yang ingin dicapai.', via: 'Rencana Aksi' },
-    { name: 'Pertumbuhan pribadi', icon: 'sparkle', body: 'Terus berkembang dan menggali potensi.', via: 'Portofolio Prestasi' },
-];
-
 const STATS = [
     { value: '5', label: 'fitur untuk siswa' },
     { value: '6', label: 'dimensi kesejahteraan' },
@@ -418,73 +409,36 @@ export default function Home({ school }) {
 
             <main>
                 <section id="tentang" className="scroll-mt-24 px-4 py-16 sm:px-6 sm:py-24">
-                    <div className="mx-auto grid max-w-6xl gap-10 lg:grid-cols-[1fr_1.05fr] lg:gap-12">
-                        <div className="flex flex-col">
-                            <SectionHeading eyebrow="Tentang" title="Apa itu SADAR DIRI?">
-                                Aplikasi Web Sekolah (platform digital BK) yang menjadi media pendukung kesejahteraan psikologis
-                                siswa, sekaligus alat pendokumentasian dan monitoring perkembangan siswa oleh Guru BK.
-                            </SectionHeading>
+                    <div className="mx-auto grid max-w-6xl gap-8 lg:grid-cols-[0.85fr_1.15fr] lg:items-center lg:gap-12">
+                        <SectionHeading eyebrow="Tentang" title="Apa itu SADAR DIRI?">
+                            Aplikasi Web Sekolah (platform digital BK) yang menjadi media pendukung kesejahteraan psikologis
+                            siswa, sekaligus alat pendokumentasian dan monitoring perkembangan siswa oleh Guru BK.
+                        </SectionHeading>
 
-                            <div className="mt-8 grid flex-1 gap-4 sm:grid-cols-2">
-                                {AUDIENCES.map((audience, index) => (
-                                    <article
-                                        key={audience.who}
-                                        className="sd-reveal sd-reveal-left sd-lift group flex flex-col rounded-[22px] border border-[#ebe4ef] bg-white p-6 hover:border-[#dcc7e3]"
-                                        style={delay(120 + index * 120)}
-                                    >
-                                        <div className="flex items-center gap-3">
-                                            <IconBadge icon={audience.icon} tone="soft" size="sm" />
-                                            <h3 className="text-[17px] font-bold">{audience.who}</h3>
-                                        </div>
-                                        <p className="mt-3 text-[14px] leading-relaxed text-[#475569]">{audience.body}</p>
-                                        <ul className="mt-4 space-y-2 border-t border-[#f0eaf3] pt-4">
-                                            {audience.points.map((point) => (
-                                                <li key={point} className="flex items-start gap-2.5 text-[13.5px] leading-snug text-[#1e293b]">
-                                                    <span className="mt-0.5 flex h-[18px] w-[18px] shrink-0 items-center justify-center rounded-full bg-[#f3eaf6] text-[#7A4988] transition-colors group-hover:bg-[#7A4988] group-hover:text-white">
-                                                        <Icon name="check" size={11} strokeWidth={3} />
-                                                    </span>
-                                                    {point}
-                                                </li>
-                                            ))}
-                                        </ul>
-                                    </article>
-                                ))}
-                            </div>
-                        </div>
-
-                        <div
-                            className="sd-reveal sd-reveal-right relative isolate overflow-hidden rounded-[28px] bg-gradient-to-br from-[#7A4988] via-[#5a3469] to-[#2b1a33] p-6 text-white sm:p-8"
-                            style={delay(150)}
-                        >
-                            <span className="pointer-events-none absolute -right-16 -top-16 -z-10 h-56 w-56 rounded-full bg-white/[0.06]" aria-hidden="true" />
-                            <span className="pointer-events-none absolute -bottom-20 -left-10 -z-10 h-48 w-48 rounded-full bg-white/[0.05]" aria-hidden="true" />
-
-                            <p className="text-[12px] font-bold uppercase tracking-[0.16em] text-[#e9d3f0]">Tujuan</p>
-                            <h3 className="mt-2 text-[22px] font-extrabold leading-tight tracking-tight sm:text-[24px]">
-                                Enam dimensi kesejahteraan psikologis (Ryff)
-                            </h3>
-                            <p className="mt-2 text-[14px] leading-relaxed text-white/75">
-                                Setiap fitur dirancang untuk menumbuhkan satu atau lebih dimensi berikut.
-                            </p>
-
-                            <ul className="mt-6 grid gap-3 sm:grid-cols-2">
-                                {RYFF_DIMENSIONS.map((dimension, index) => (
-                                    <li
-                                        key={dimension.name}
-                                        className="sd-reveal sd-lift group flex gap-3 rounded-2xl border border-white/10 bg-white/[0.06] p-3.5 hover:border-white/25 hover:bg-white/[0.12]"
-                                        style={delay(250 + index * 80)}
-                                    >
-                                        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-white/12 text-white transition duration-300 group-hover:scale-110 group-hover:-rotate-6 group-hover:bg-white group-hover:text-[#7A4988]">
-                                            <Icon name={dimension.icon} size={17} />
-                                        </span>
-                                        <div className="min-w-0">
-                                            <p className="text-[14px] font-bold leading-tight">{dimension.name}</p>
-                                            <p className="mt-1 text-[12.5px] leading-snug text-white/70">{dimension.body}</p>
-                                            <p className="mt-1.5 text-[11.5px] font-semibold text-[#e9d3f0]">Lewat {dimension.via}</p>
-                                        </div>
-                                    </li>
-                                ))}
-                            </ul>
+                        <div className="grid gap-4 sm:grid-cols-2">
+                            {AUDIENCES.map((audience, index) => (
+                                <article
+                                    key={audience.who}
+                                    className="sd-reveal sd-lift group flex flex-col rounded-[22px] border border-[#ebe4ef] bg-white p-6 hover:border-[#dcc7e3]"
+                                    style={delay(120 + index * 120)}
+                                >
+                                    <div className="flex items-center gap-3">
+                                        <IconBadge icon={audience.icon} tone="soft" size="sm" />
+                                        <h3 className="text-[17px] font-bold">{audience.who}</h3>
+                                    </div>
+                                    <p className="mt-3 text-[14px] leading-relaxed text-[#475569]">{audience.body}</p>
+                                    <ul className="mt-4 space-y-2 border-t border-[#f0eaf3] pt-4">
+                                        {audience.points.map((point) => (
+                                            <li key={point} className="flex items-start gap-2.5 text-[13.5px] leading-snug text-[#1e293b]">
+                                                <span className="mt-0.5 flex h-[18px] w-[18px] shrink-0 items-center justify-center rounded-full bg-[#f3eaf6] text-[#7A4988] transition-colors group-hover:bg-[#7A4988] group-hover:text-white">
+                                                    <Icon name="check" size={11} strokeWidth={3} />
+                                                </span>
+                                                {point}
+                                            </li>
+                                        ))}
+                                    </ul>
+                                </article>
+                            ))}
                         </div>
                     </div>
 
@@ -508,7 +462,7 @@ export default function Home({ school }) {
                 <section id="fitur" className="scroll-mt-24 bg-white px-4 py-16 sm:px-6 sm:py-20">
                     <div className="mx-auto max-w-6xl">
                         <SectionHeading eyebrow="Fitur" title="Lima fitur untuk siswa">
-                            Setiap fitur terkait dengan dimensi kesejahteraan psikologis yang ingin ditumbuhkan.
+                            Setiap fitur terkait dengan dimensi kesejahteraan psikologis (Ryff) yang ingin ditumbuhkan.
                         </SectionHeading>
 
                         <ol className="mt-10 grid gap-4 md:grid-cols-2 lg:grid-cols-6">
