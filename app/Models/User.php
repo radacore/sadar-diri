@@ -7,6 +7,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
+use Illuminate\Support\Facades\URL;
 
 class User extends Authenticatable
 {
@@ -40,7 +41,25 @@ class User extends Authenticatable
     protected $hidden = [
         'password',
         'remember_token',
+        'avatar_disk',
+        'avatar_path',
     ];
+
+    /**
+     * URL bertanda tangan foto profil. Masa berlaku dibulatkan ke jam supaya URL
+     * stabil (bisa di-cache browser) dan parameter `v` berganti setiap foto diganti.
+     */
+    public function getAvatarUrlAttribute(): ?string
+    {
+        if (! $this->avatar_path) {
+            return null;
+        }
+
+        return URL::temporarySignedRoute('avatars.show', now()->startOfHour()->addHours(2), [
+            'user' => $this->id,
+            'v' => pathinfo($this->avatar_path, PATHINFO_FILENAME),
+        ]);
+    }
 
     protected function casts(): array
     {

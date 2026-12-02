@@ -8,6 +8,7 @@ use App\Http\Controllers\Admin\ContentController;
 use App\Http\Controllers\Admin\RetentionController;
 use App\Http\Controllers\Admin\UserController as AdminUserController;
 use App\Http\Controllers\AttachmentController;
+use App\Http\Controllers\AvatarController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\Counselor\AchievementController as CounselorAchievementController;
 use App\Http\Controllers\Counselor\AlertController as CounselorAlertController;
@@ -66,6 +67,8 @@ Route::middleware(['auth', 'role:student'])->prefix('student')->group(function (
     Route::get('/profile', [StudentController::class, 'profile']);
     Route::put('/profile/biodata', [StudentController::class, 'updateBiodata']);
     Route::put('/profile/self', [StudentController::class, 'updateSelfProfile']);
+    Route::post('/profile/photo', [AvatarController::class, 'store'])->middleware('throttle:10,1');
+    Route::delete('/profile/photo', [AvatarController::class, 'destroy']);
     Route::put('/account/password', [AuthController::class, 'updatePassword'])->middleware('throttle:10,1');
     Route::get('/profile/versions', [StudentController::class, 'profileVersions']);
     Route::get('/counseling-summaries', [StudentController::class, 'counselingSummaries']);
@@ -219,3 +222,7 @@ Route::middleware('auth')->group(function () {
 Route::get('/attachments/{attachment}', [AttachmentController::class, 'show'])
     ->middleware('signed')
     ->name('attachments.show');
+
+Route::get('/avatars/{user}', [AvatarController::class, 'show'])
+    ->middleware('signed')
+    ->name('avatars.show');

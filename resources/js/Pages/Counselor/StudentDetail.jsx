@@ -19,6 +19,7 @@ import {
     useToast,
 } from '../../Components/UI';
 import { Icon } from '../../Components/Icons';
+import UserAvatar from '../../Components/UserAvatar';
 import AppShell from '../../Layouts/AppShell';
 import { api } from '../../lib/api';
 import { SOCIAL_PLATFORMS, formatDate, initials, label, relative } from '../../lib/format';
@@ -385,9 +386,7 @@ export default function StudentDetail({ studentId }) {
             <div className="space-y-4">
                 <section className="rounded-[24px] border border-[#e2e8f0] bg-white p-4 shadow-[0_2px_10px_-6px_rgba(15,23,42,0.12)]">
                     <div className="flex items-center gap-3">
-                        <span className="sd-avatar flex h-14 w-14 shrink-0 items-center justify-center rounded-full text-[17px] font-bold">
-                            {initials(student.name)}
-                        </span>
+                        <UserAvatar name={student.name} url={student.avatar_url} size={56} />
                         <div className="min-w-0">
                             <h2 className="truncate text-[18px] font-extrabold leading-tight">{student.name}</h2>
                             <p className="truncate text-[12px] text-[#64748b]">

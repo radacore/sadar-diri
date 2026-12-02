@@ -31,6 +31,7 @@ const paths = {
     phone: 'M5 4h3.5l1.5 4-2 1.5a11 11 0 0 0 6.5 6.5l1.5-2 4 1.5V19a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z',
     mail: 'M3 6h18v12H3z M3 7l9 6 9-6',
     'arrow-right': 'M5 12h14 M13 6l6 6-6 6',
+    camera: 'M4 8h3l2-3h6l2 3h3v11H4z M12 17a4 4 0 1 0 0-8 4 4 0 0 0 0 8Z',
 };
 
 export function Icon({ name, size = 19, className = '', strokeWidth = 2 }) {

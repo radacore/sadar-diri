@@ -216,6 +216,7 @@ class ReportService
                 'id' => $student->id,
                 'name' => $student->name,
                 'identity_number' => $student->identity_number,
+                'avatar_url' => $student->avatar_url,
                 'class' => $student->activeClass() ? [
                     'id' => $student->activeClass()->id,
                     'name' => $student->activeClass()->name,

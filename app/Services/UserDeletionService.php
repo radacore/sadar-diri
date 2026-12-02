@@ -16,7 +16,10 @@ use Illuminate\Support\Facades\Storage;
  */
 class UserDeletionService
 {
-    public function __construct(private readonly AuditLogger $audit) {}
+    public function __construct(
+        private readonly AuditLogger $audit,
+        private readonly AvatarService $avatars,
+    ) {}
 
     public function delete(User $user, string $reason, User $actor): void
     {
@@ -34,6 +37,8 @@ class UserDeletionService
 
             $attachment->delete();
         }
+
+        $this->avatars->deleteFile($user);
 
         // Dicatat sebelum baris user hilang: FK audit_logs nullOnDelete hanya mengosongkan subjek.
         $this->audit->record('user.deleted', 'users', $user->id, $user->id, $reason, [

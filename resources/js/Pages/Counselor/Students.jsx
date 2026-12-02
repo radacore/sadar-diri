@@ -11,6 +11,7 @@ import {
     useToast,
 } from '../../Components/UI';
 import { Icon } from '../../Components/Icons';
+import UserAvatar from '../../Components/UserAvatar';
 import AppShell from '../../Layouts/AppShell';
 import { api } from '../../lib/api';
 import { initials, relative } from '../../lib/format';
@@ -132,9 +133,7 @@ export default function Students() {
                                 key={student.id}
                                 href={`/bk/siswa/${student.id}`}
                                 leading={
-                                    <span className="sd-avatar flex h-10 w-10 items-center justify-center rounded-full text-[12px] font-bold">
-                                        {initials(student.name)}
-                                    </span>
+                                    <UserAvatar name={student.name} url={student.avatar_url} size={40} />
                                 }
                                 title={student.name}
                                 subtitle={`${student.class?.name ?? '—'} · ${relative(student.last_activity_at)}`}

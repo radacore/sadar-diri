@@ -2,9 +2,10 @@ import { Link, usePage } from '@inertiajs/react';
 import { useCallback, useEffect, useState } from 'react';
 import { Icon } from '../../Components/Icons';
 import { Button, Card, Field, HeroCard, IconButton, Input, ListRow, PageSection, PasswordInput, ProgressRing, ReadOnlyValue, Select, Skeleton, Textarea, useConfirm, useToast } from '../../Components/UI';
+import ProfilePhoto from '../../Components/ProfilePhoto';
 import AppShell from '../../Layouts/AppShell';
 import { api } from '../../lib/api';
-import { SOCIAL_PLATFORMS, formatDate, initials, label } from '../../lib/format';
+import { SOCIAL_PLATFORMS, formatDate, label } from '../../lib/format';
 
 export default function Profile() {
     const { auth } = usePage().props;
@@ -162,9 +163,7 @@ export default function Profile() {
                     ) : null}
                 >
                     <div className="mt-4 flex items-center gap-3">
-                        <span className="sd-avatar flex h-16 w-16 shrink-0 items-center justify-center rounded-full text-[22px] font-bold">
-                            {initials(user?.name)}
-                        </span>
+                        <ProfilePhoto name={user?.name} url={user?.avatar_url} size={72} />
                         <div className="min-w-0 flex-1">
                             <p className="text-[11px] font-semibold uppercase tracking-[0.08em] text-[#64748b]">Kelengkapan profil</p>
                             <p className="mt-0.5 text-[12px] leading-snug text-[#475569]">

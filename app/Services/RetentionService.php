@@ -10,6 +10,7 @@ class RetentionService
     public function __construct(
         private readonly SettingsService $settings,
         private readonly AuditLogger $audit,
+        private readonly AvatarService $avatars,
     ) {}
 
     public function preview(): array
@@ -48,7 +49,11 @@ class RetentionService
         $processed = 0;
 
         foreach ($students as $student) {
+            // Foto wajah termasuk data identitas: berkasnya ikut dihapus.
+            $this->avatars->deleteFile($student);
+
             DB::transaction(function () use ($student) {
+                $student->forceFill(['avatar_disk' => null, 'avatar_path' => null]);
                 $student->update([
                     'name' => 'Alumni Anonim #'.$student->id,
                     'email' => null,

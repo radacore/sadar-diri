@@ -158,6 +158,7 @@ class CounselorController extends Controller
                 return [
                     'id' => $student->id,
                     'name' => $student->name,
+                    'avatar_url' => $student->avatar_url,
                     'class' => $student->activeClass() ? [
                         'id' => $student->activeClass()->id,
                         'name' => $student->activeClass()->name,
