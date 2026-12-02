@@ -409,11 +409,24 @@ export default function Home({ school }) {
 
             <main>
                 <section id="tentang" className="scroll-mt-24 px-4 py-16 sm:px-6 sm:py-24">
-                    <div className="mx-auto grid max-w-6xl gap-8 lg:grid-cols-[0.85fr_1.15fr] lg:items-center lg:gap-12">
-                        <SectionHeading eyebrow="Tentang" title="Apa itu SADAR DIRI?">
-                            Aplikasi Web Sekolah (platform digital BK) yang menjadi media pendukung kesejahteraan psikologis
-                            siswa, sekaligus alat pendokumentasian dan monitoring perkembangan siswa oleh Guru BK.
-                        </SectionHeading>
+                    <div className="mx-auto grid max-w-6xl gap-4 lg:grid-cols-[0.85fr_1.15fr] lg:gap-6">
+                        <div className="sd-reveal sd-reveal-left sd-lift relative isolate flex flex-col overflow-hidden rounded-[28px] bg-gradient-to-br from-[#7A4988] via-[#5a3469] to-[#2b1a33] p-7 text-white sm:p-9">
+                            <span className="pointer-events-none absolute -right-16 -top-16 -z-10 h-56 w-56 rounded-full bg-white/[0.06]" aria-hidden="true" />
+                            <span className="pointer-events-none absolute -bottom-20 -left-10 -z-10 h-48 w-48 rounded-full bg-white/[0.05]" aria-hidden="true" />
+
+                            <SectionHeading eyebrow="Tentang" title="Apa itu SADAR DIRI?" tone="dark">
+                                Aplikasi Web Sekolah (platform digital BK) yang menjadi media pendukung kesejahteraan psikologis
+                                siswa, sekaligus alat pendokumentasian dan monitoring perkembangan siswa oleh Guru BK.
+                            </SectionHeading>
+
+                            <ul className="mt-auto flex flex-wrap gap-2 pt-8">
+                                {['Platform digital BK', 'Kesejahteraan psikologis', 'Monitoring Guru BK'].map((tag) => (
+                                    <li key={tag} className="rounded-full border border-white/15 bg-white/10 px-3 py-1.5 text-[12.5px] font-semibold text-white/90">
+                                        {tag}
+                                    </li>
+                                ))}
+                            </ul>
+                        </div>
 
                         <div className="grid gap-4 sm:grid-cols-2">
                             {AUDIENCES.map((audience, index) => (
