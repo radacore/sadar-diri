@@ -41,7 +41,7 @@ export default function Consent({ version }) {
 
     const decline = async () => {
         await api.post('/api/auth/logout').catch(() => {});
-        window.location.href = '/masuk';
+        window.location.href = '/';
     };
 
     return (

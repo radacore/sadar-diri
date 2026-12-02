@@ -365,7 +365,8 @@ export default function AppShell({ children, title, subtitle, actions }) {
         try {
             await api.post('/api/auth/logout');
         } finally {
-            window.location.href = '/masuk';
+            // Setelah keluar, kembali ke homepage publik.
+            window.location.href = '/';
         }
     };
 

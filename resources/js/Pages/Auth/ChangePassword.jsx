@@ -59,7 +59,7 @@ export default function ChangePassword({ identityNumber }) {
         try {
             await api.post('/api/auth/logout');
         } finally {
-            window.location.href = '/masuk';
+            window.location.href = '/';
         }
     };
 
