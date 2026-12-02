@@ -8,9 +8,9 @@ import { formatDate, initials } from '../lib/format';
 const navigation = {
     student: [
         { href: '/siswa/beranda', label: 'Beranda', icon: 'home', short: 'Beranda' },
-        { href: '/siswa/profil', label: 'Info', icon: 'user', short: 'Info' },
+        { href: '/siswa/profil', label: 'Profil Diri', icon: 'user', short: 'Profil' },
         { href: '/siswa/jurnal', label: 'Jurnal', icon: 'book', short: 'Jurnal' },
-        { href: '/siswa/portofolio', label: 'Portofolio', icon: 'sparkle', short: 'Porto' },
+        { href: '/siswa/portofolio', label: 'Portofolio', icon: 'sparkle', short: 'Portofolio' },
         { href: '/siswa/refleksi', label: 'Refleksi', icon: 'clock', short: 'Refleksi' },
         { href: '/siswa/rencana', label: 'Rencana', icon: 'target', short: 'Rencana' },
         { href: '/siswa/privasi', label: 'Privasi', icon: 'shield', short: 'Privasi' },
@@ -40,10 +40,16 @@ const navigation = {
 
 // Lima tab bawah per peran. Halaman lain tetap dapat diakses lewat drawer
 // dan menu profil; saat dibuka, tab terakhir berganti menjadi halaman itu.
+// Siswa: lima fitur berurutan sesuai revisi validator; Beranda pindah ke bar atas.
 const mobileNav = {
-    student: ['/siswa/beranda', '/siswa/jurnal', '/siswa/refleksi', '/siswa/rencana', '/siswa/portofolio'],
+    student: ['/siswa/profil', '/siswa/jurnal', '/siswa/portofolio', '/siswa/refleksi', '/siswa/rencana'],
     counselor: ['/bk/dashboard', '/bk/alert', '/bk/siswa', '/bk/verifikasi', '/bk/laporan'],
     superadmin: ['/admin/dashboard', '/admin/pengguna', '/admin/kelas', '/admin/konten', '/admin/pengaturan'],
+};
+
+// Peran yang Berandanya dibuka dari bar atas (logo + tombol rumah), bukan dari tab bawah.
+const topHome = {
+    student: '/siswa/beranda',
 };
 
 const roleLabels = {
@@ -172,14 +178,16 @@ export default function AppShell({ children, title, subtitle, actions }) {
         .map((href) => items.find((item) => item.href === href))
         .filter(Boolean);
     const currentItem = items.find((item) => isActive(pathname, item.href));
-    const overflowItem = currentItem && !barItems.some((item) => item.href === currentItem.href) ? currentItem : null;
+    const homeHref = topHome[user?.role] ?? null;
+    const onHome = homeHref ? isActive(pathname, homeHref) : false;
+    const overflowItem = currentItem && currentItem.href !== homeHref && !barItems.some((item) => item.href === currentItem.href) ? currentItem : null;
     const mobileItems = overflowItem ? [...barItems.slice(0, 4), overflowItem] : barItems;
     const confirm = useConfirm();
     // Siswa dan Guru BK selalu memakai tata letak ponsel, termasuk di desktop.
     const mobileOnly = user?.role === 'student' || user?.role === 'counselor';
     // Menu avatar hanya berisi halaman yang belum ada di bottom navigation.
     const bottomNavHrefs = new Set(mobileItems.map((item) => item.href));
-    const profileItems = mobileOnly ? items.filter((item) => !bottomNavHrefs.has(item.href)) : items;
+    const profileItems = mobileOnly ? items.filter((item) => !bottomNavHrefs.has(item.href) && item.href !== homeHref) : items;
 
     const [unreadNotifications, setUnreadNotifications] = useState(0);
     const [unreadAnnouncements, setUnreadAnnouncements] = useState(0);
@@ -362,7 +370,7 @@ export default function AppShell({ children, title, subtitle, actions }) {
     };
 
     const profileLinks = user?.role === 'student'
-        ? [{ href: '/siswa/profil', label: 'Info diri', icon: 'user' }, { href: '/siswa/privasi', label: 'Privasi & data', icon: 'shield' }]
+        ? [{ href: '/siswa/profil', label: 'Profil diri', icon: 'user' }, { href: '/siswa/privasi', label: 'Privasi & data', icon: 'shield' }]
         : user?.role === 'counselor'
             ? [{ href: '/bk/refleksi', label: 'Refleksi terbimbing', icon: 'clock' }, { href: '/bk/catatan', label: 'Catatan konseling', icon: 'file' }]
             : [{ href: '/admin/audit', label: 'Audit log', icon: 'shield' }, { href: '/admin/retensi', label: 'Retensi data', icon: 'target' }];
@@ -430,15 +438,39 @@ export default function AppShell({ children, title, subtitle, actions }) {
 
             <div className={`flex min-w-0 flex-1 flex-col ${mobileOnly ? 'min-h-0' : 'py-1 lg:pr-2'}`}>
                 <div className={`sd-mobile-bar flex items-center gap-3 px-4 pb-3 ${mobileOnly ? '' : 'lg:hidden'}`}>
-                    <div className="flex min-w-0 flex-1 items-center gap-2.5">
-                        <BrandMark size={36} />
-                        <div className="min-w-0 leading-none">
-                            <span className="block truncate text-[16px] font-extrabold tracking-tight">SADAR DIRI</span>
-                            <span className="text-[10.5px] font-semibold uppercase tracking-[0.14em] text-[#64748b]">
-                                {roleLabels[user?.role] ?? ''}
-                            </span>
-                        </div>
-                    </div>
+                    {(() => {
+                        const brand = (
+                            <>
+                                <BrandMark size={36} />
+                                <div className="min-w-0 leading-none">
+                                    <span className="block truncate text-[16px] font-extrabold tracking-tight">SADAR DIRI</span>
+                                    <span className="text-[10.5px] font-semibold uppercase tracking-[0.14em] text-[#64748b]">
+                                        {roleLabels[user?.role] ?? ''}
+                                    </span>
+                                </div>
+                            </>
+                        );
+
+                        return homeHref ? (
+                            <Link href={homeHref} aria-label="Ke Beranda" className="flex min-w-0 flex-1 items-center gap-2.5">
+                                {brand}
+                            </Link>
+                        ) : (
+                            <div className="flex min-w-0 flex-1 items-center gap-2.5">{brand}</div>
+                        );
+                    })()}
+                    {homeHref ? (
+                        <Link
+                            href={homeHref}
+                            aria-label="Beranda"
+                            aria-current={onHome ? 'page' : undefined}
+                            className={`flex h-10 w-10 items-center justify-center rounded-2xl shadow-sm active:scale-95 ${
+                                onHome ? 'bg-[#5c73db] text-white' : 'bg-white text-[#1e293b]'
+                            }`}
+                        >
+                            <Icon name="home" size={19} strokeWidth={onHome ? 2.3 : 2} />
+                        </Link>
+                    ) : null}
                     <button
                         type="button"
                         onClick={openNotifications}

@@ -143,7 +143,7 @@ export default function Profile() {
     };
 
     return (
-        <AppShell title="Info diri" subtitle="Biodata dan profil diri Anda">
+        <AppShell title="Profil Diri" subtitle="Informasi dan Biodata (Mengenal, Menerima dan Mengevaluasi Diri)">
             <div className="space-y-5">
                 <HeroCard
                     tone="soft"

@@ -12,11 +12,19 @@ class ActionTarget extends Model
         'action_plan_id',
         'title',
         'success_indicator',
+        'due_date',
         'basis',
         'status',
         'progress_note',
         'sort_order',
     ];
+
+    protected function casts(): array
+    {
+        return [
+            'due_date' => 'date',
+        ];
+    }
 
     public function plan(): BelongsTo
     {

@@ -12,7 +12,7 @@ export default function Plan() {
     const [future, setFuture] = useState({});
     const [loading, setLoading] = useState(true);
     const [modalOpen, setModalOpen] = useState(false);
-    const [targetForm, setTargetForm] = useState({ title: '', success_indicator: '', basis: 'general', steps: [] });
+    const [targetForm, setTargetForm] = useState({ title: '', success_indicator: '', due_date: '', basis: 'general', steps: [] });
     const [evaluation, setEvaluation] = useState({ evaluation_text: '', improvement_text: '' });
     const [evaluationOpen, setEvaluationOpen] = useState(false);
     const [stepDraft, setStepDraft] = useState({});
@@ -44,12 +44,21 @@ export default function Plan() {
         load();
     }, [load]);
 
+    // Tenggat diisi otomatis akhir periode supaya siswa tinggal menyesuaikan.
+    const openTargetForm = () => {
+        setTargetForm((current) => ({ ...current, due_date: current.due_date || plan?.period_end || '' }));
+        setModalOpen(true);
+    };
+
     const addTarget = async (event) => {
         event.preventDefault();
         const decision = await confirm({
             title: 'Simpan target?',
             description: 'Target akan ditambahkan ke rencana aksi bulan ini.',
-            details: [{ label: 'Target', value: targetForm.title }],
+            details: [
+                { label: 'Target', value: targetForm.title },
+                { label: 'Tenggat', value: targetForm.due_date ? formatDate(targetForm.due_date) : 'Tanpa tenggat' },
+            ],
             confirmLabel: 'Simpan target',
             tone: 'primary',
             icon: 'target',
@@ -61,7 +70,7 @@ export default function Plan() {
             await api.post(`/api/student/action-plans/${plan.id}/targets`, targetForm);
             toast.push('Target ditambahkan.');
             setModalOpen(false);
-            setTargetForm({ title: '', success_indicator: '', basis: 'general', steps: [] });
+            setTargetForm({ title: '', success_indicator: '', due_date: '', basis: 'general', steps: [] });
             await load();
         } catch (error) {
             toast.push(error.message, 'error');
@@ -199,16 +208,16 @@ export default function Plan() {
 
     return (
         <AppShell
-            title="Rencana aksi"
-            subtitle={plan ? `${formatDate(plan.period_start)} – ${formatDate(plan.period_end)}` : 'Target bulanan dan rencana masa depan'}
-            actions={<Button className="h-11" onClick={() => setModalOpen(true)} disabled={!plan || plan.targets?.length >= 5}>Tambah target</Button>}
+            title="Rencana Aksi"
+            subtitle="Tujuan dan Target Penyemangat"
+            actions={<Button className="h-11" onClick={openTargetForm} disabled={!plan || plan.targets?.length >= 5}>Tambah target</Button>}
         >
             <div className="space-y-5">
                 <HeroCard
                     tone="soft"
                     eyebrow="Rencana bulan ini"
                     title={plan ? (targets.length ? `${achieved} dari ${targets.length} target tercapai` : 'Belum ada target bulan ini') : 'Rencana aksi bulanan'}
-                    description={plan ? `Periode ${formatDate(plan.period_start)} – ${formatDate(plan.period_end)}` : 'Tetapkan langkah kecil yang bisa diukur.'}
+                    description="Tetapkan langkah kecil yang bisa diukur, lengkap dengan tenggat waktunya."
                 >
                     <div className="mt-4 flex items-center gap-4">
                         <ProgressRing value={percent} size={88} stroke={9} label={`${percent}%`} />
@@ -233,7 +242,7 @@ export default function Plan() {
                         <EmptyState
                             title="Belum ada target"
                             description="Tetapkan maksimal lima langkah kecil yang bisa diukur."
-                            action={<Button className="mt-2 h-11" onClick={() => setModalOpen(true)}>Buat target</Button>}
+                            action={<Button className="mt-2 h-11" onClick={openTargetForm}>Buat target</Button>}
                         />
                     ) : (
                         <div className="space-y-2">
@@ -246,7 +255,10 @@ export default function Plan() {
                                         </span>
                                     }
                                     title={target.title}
-                                    subtitle={target.success_indicator ? `Indikator: ${target.success_indicator}` : 'Tanpa indikator'}
+                                    subtitle={[
+                                        target.due_date ? `Tenggat ${formatDate(target.due_date)}` : 'Tanpa tenggat',
+                                        target.success_indicator ? `Indikator: ${target.success_indicator}` : null,
+                                    ].filter(Boolean).join(' · ')}
                                     meta={
                                         <Select
                                             className="h-11 w-auto min-w-[136px] px-3 text-[12px]"
@@ -421,6 +433,17 @@ export default function Plan() {
                     </Field>
                     <Field label="Indikator keberhasilan (opsional)" htmlFor="indicator">
                         <Textarea id="indicator" rows={3} value={targetForm.success_indicator} onChange={(event) => setTargetForm({ ...targetForm, success_indicator: event.target.value })} />
+                    </Field>
+                    <Field label="Tenggat waktu (opsional)" htmlFor="due_date" hint={plan ? `Pilih tanggal di dalam periode bulan ini (${formatDate(plan.period_start)} – ${formatDate(plan.period_end)}).` : undefined}>
+                        <Input
+                            id="due_date"
+                            type="date"
+                            className="h-11"
+                            min={plan?.period_start}
+                            max={plan?.period_end}
+                            value={targetForm.due_date}
+                            onChange={(event) => setTargetForm({ ...targetForm, due_date: event.target.value })}
+                        />
                     </Field>
                     <Field label="Dasar target" htmlFor="basis" hint="Pilih dari mana target ini berasal.">
                         <Select id="basis" value={targetForm.basis} onChange={(event) => setTargetForm({ ...targetForm, basis: event.target.value })}>

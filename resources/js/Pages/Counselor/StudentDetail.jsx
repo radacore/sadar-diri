@@ -648,6 +648,9 @@ export default function StudentDetail({ studentId }) {
                                                         {label('targetStatus', target.status)}
                                                     </Badge>
                                                     <Badge tone="neutral">{label('targetBasis', target.basis ?? 'general')}</Badge>
+                                                    {target.due_date ? (
+                                                        <Badge tone="neutral">Tenggat {formatDate(target.due_date)}</Badge>
+                                                    ) : null}
                                                 </div>
                                                 {(target.steps ?? []).length > 0 ? (
                                                     <ul className="mt-2 space-y-1">

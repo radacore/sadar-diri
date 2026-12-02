@@ -118,7 +118,7 @@ export default function Reflection() {
     };
 
     return (
-        <AppShell title="Ruang refleksi" subtitle="Refleksi mandiri dan pendampingan Guru BK">
+        <AppShell title="Ruang Refleksi" subtitle="Refleksi Mandiri dan Pendampingan Guru BK">
             <div className="space-y-5">
                 <Card>
                     <CardTitle action={<Badge tone="info">Pekan {formatDate(currentWeek)}</Badge>}>

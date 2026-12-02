@@ -51,15 +51,17 @@ class ActionPlanController extends Controller
         $data = $request->validate([
             'title' => ['required', 'string', 'max:190'],
             'success_indicator' => ['nullable', 'string', 'max:1000'],
+            'due_date' => $this->dueDateRules($plan, 'nullable'),
             'basis' => ['nullable', Rule::in(['general', 'reflection', 'future_plan'])],
             'status' => ['nullable', Rule::in(['not_started', 'in_progress', 'achieved', 'not_achieved'])],
             'steps' => ['nullable', 'array', 'max:10'],
             'steps.*' => ['nullable', 'string', 'max:190'],
-        ]);
+        ], $this->dueDateMessages($plan));
 
         $target = $plan->targets()->create([
             'title' => $data['title'],
             'success_indicator' => filled($data['success_indicator'] ?? null) ? $data['success_indicator'] : null,
+            'due_date' => $data['due_date'] ?? null,
             'basis' => $data['basis'] ?? 'general',
             'status' => $data['status'] ?? 'not_started',
             'sort_order' => $plan->targets()->count() + 1,
@@ -77,12 +79,13 @@ class ActionPlanController extends Controller
         $data = $request->validate([
             'title' => ['sometimes', 'string', 'max:190'],
             'success_indicator' => ['sometimes', 'string', 'max:1000'],
+            'due_date' => $this->dueDateRules($target->plan, 'sometimes', 'nullable'),
             'basis' => ['sometimes', Rule::in(['general', 'reflection', 'future_plan'])],
             'status' => ['sometimes', Rule::in(['not_started', 'in_progress', 'achieved', 'not_achieved'])],
             'progress_note' => ['nullable', 'string', 'max:2000'],
             'steps' => ['sometimes', 'array', 'max:10'],
             'steps.*' => ['nullable', 'string', 'max:190'],
-        ]);
+        ], $this->dueDateMessages($target->plan));
 
         if (array_key_exists('steps', $data)) {
             $this->syncSteps($target, $data['steps'] ?? []);
@@ -250,6 +253,30 @@ class ActionPlanController extends Controller
         ]));
     }
 
+    /**
+     * Tenggat target opsional dan harus berada di dalam periode rencana bulan itu.
+     */
+    private function dueDateRules(ActionPlan $plan, string ...$prefix): array
+    {
+        return [
+            ...$prefix,
+            'date',
+            'after_or_equal:'.$plan->period_start->toDateString(),
+            'before_or_equal:'.$plan->period_end->toDateString(),
+        ];
+    }
+
+    private function dueDateMessages(ActionPlan $plan): array
+    {
+        $range = $plan->period_start->translatedFormat('j F Y').' – '.$plan->period_end->translatedFormat('j F Y');
+
+        return [
+            'due_date.date' => 'Tenggat waktu harus berupa tanggal.',
+            'due_date.after_or_equal' => "Tenggat waktu harus di dalam periode rencana ($range).",
+            'due_date.before_or_equal' => "Tenggat waktu harus di dalam periode rencana ($range).",
+        ];
+    }
+
     private function planFor(Request $request): ActionPlan
     {
         $start = now()->startOfMonth()->toDateString();
@@ -274,6 +301,7 @@ class ActionPlanController extends Controller
                 'id' => $t->id,
                 'title' => $t->title,
                 'success_indicator' => $t->success_indicator,
+                'due_date' => $t->due_date?->toDateString(),
                 'basis' => $t->basis ?? 'general',
                 'status' => $t->status,
                 'progress_note' => $t->progress_note,

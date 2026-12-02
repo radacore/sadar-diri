@@ -278,8 +278,8 @@ export default function Journal() {
 
     return (
         <AppShell
-            title="Jurnal emosi"
-            subtitle="Curhat ABC dan mood harianmu."
+            title="Jurnal Emosi"
+            subtitle="Media Katarsis Pengelolaan Diri dan Hubungan dengan Orang Lain"
             actions={<Button className="min-h-11" variant="info" onClick={openWhatsApp}>Curhat ke Guru BK</Button>}
         >
             <div className="space-y-5">

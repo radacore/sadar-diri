@@ -369,6 +369,50 @@ class ClientFeedbackRound2Test extends TestCase
         $this->assertNull(ActionTarget::findOrFail($response->json('data.id'))->success_indicator);
     }
 
+    public function test_target_due_date_is_optional_and_stays_within_plan_period(): void
+    {
+        $plan = ActionPlan::create([
+            'student_id' => $this->student->id,
+            'period_start' => '2026-10-01',
+            'period_end' => '2026-10-31',
+            'status' => 'active',
+        ]);
+        $url = '/api/student/action-plans/'.$plan->id.'/targets';
+
+        $withDue = $this->actingAs($this->student)
+            ->postJson($url, ['title' => 'Bangun pagi', 'due_date' => '2026-10-20'])
+            ->assertCreated();
+        $this->assertSame('2026-10-20', ActionTarget::findOrFail($withDue->json('data.id'))->due_date->toDateString());
+
+        $withoutDue = $this->actingAs($this->student)
+            ->postJson($url, ['title' => 'Baca buku', 'due_date' => ''])
+            ->assertCreated();
+        $this->assertNull(ActionTarget::findOrFail($withoutDue->json('data.id'))->due_date);
+
+        $this->actingAs($this->student)
+            ->postJson($url, ['title' => 'Lewat bulan', 'due_date' => '2026-11-05'])
+            ->assertUnprocessable()
+            ->assertJsonValidationErrors('due_date');
+
+        $this->actingAs($this->student)
+            ->getJson('/api/student/action-plans/current')
+            ->assertOk()
+            ->assertJsonPath('data.targets.0.due_date', '2026-10-20')
+            ->assertJsonPath('data.targets.1.due_date', null);
+
+        $target = ActionTarget::findOrFail($withDue->json('data.id'));
+
+        $this->actingAs($this->student)
+            ->putJson('/api/student/action-targets/'.$target->id, ['due_date' => '2026-10-25'])
+            ->assertOk();
+        $this->assertSame('2026-10-25', $target->fresh()->due_date->toDateString());
+
+        $this->actingAs($this->counselor)
+            ->getJson('/api/counselor/students/'.$this->student->id.'/action-plan')
+            ->assertOk()
+            ->assertJsonPath('data.plan.targets.0.due_date', '2026-10-25');
+    }
+
     public function test_counselor_sees_steps_and_missing_reflection_filter(): void
     {
         $plan = ActionPlan::create([

@@ -492,6 +492,7 @@ class CounselorController extends Controller
                         'id' => $t->id,
                         'title' => $t->title,
                         'success_indicator' => $t->success_indicator,
+                        'due_date' => $t->due_date?->toDateString(),
                         'basis' => $t->basis ?? 'general',
                         'status' => $t->status,
                         'progress_note' => $t->progress_note,

@@ -199,8 +199,8 @@ export default function Portfolio() {
 
     return (
         <AppShell
-            title="Portofolio prestasi"
-            subtitle="Capaian akademik, non-akademik, lomba, dan soft skill"
+            title="Portofolio Prestasi"
+            subtitle="Temukan dan Kembangkan Potensimu (capaian akademik, non akademik dan soft skill)"
             actions={
                 <>
                     <Button className="min-h-11" variant="info" onClick={exportPdf}>Ekspor PDF</Button>
