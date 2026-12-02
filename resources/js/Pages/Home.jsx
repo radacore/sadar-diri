@@ -1,14 +1,14 @@
 import { Head, Link } from '@inertiajs/react';
-import { Fragment, useEffect, useRef } from 'react';
+import { Fragment, useEffect, useRef, useState } from 'react';
 import LoginForm from '../Components/LoginForm';
 import { BrandLockup, Icon } from '../Components/Icons';
 
 const SECTIONS = [
-    { id: 'tentang', label: 'Tentang' },
-    { id: 'fitur', label: 'Fitur' },
-    { id: 'alur', label: 'Alur' },
-    { id: 'privasi', label: 'Privasi' },
-    { id: 'kontak', label: 'Kontak' },
+    { id: 'tentang', label: 'Tentang', icon: 'home' },
+    { id: 'fitur', label: 'Fitur', icon: 'sparkle' },
+    { id: 'alur', label: 'Alur', icon: 'arrow-right' },
+    { id: 'privasi', label: 'Privasi', icon: 'shield' },
+    { id: 'kontak', label: 'Kontak', icon: 'pin' },
 ];
 
 const AUDIENCES = [
@@ -153,6 +153,38 @@ function useReveal(rootRef) {
     }, [rootRef]);
 }
 
+/**
+ * Section yang sedang dibaca (garis tengah layar berada di dalamnya),
+ * untuk menandai tautan aktif di navigasi.
+ */
+function useActiveSection(ids) {
+    const [active, setActive] = useState(null);
+
+    useEffect(() => {
+        if (!('IntersectionObserver' in window)) return undefined;
+
+        const observer = new IntersectionObserver(
+            (entries) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) setActive(entry.target.id);
+                });
+            },
+            { rootMargin: '-45% 0px -50% 0px' },
+        );
+
+        ids.forEach((id) => {
+            const element = document.getElementById(id);
+            if (element) observer.observe(element);
+        });
+
+        return () => observer.disconnect();
+    }, [ids]);
+
+    return active;
+}
+
+const SECTION_IDS = SECTIONS.map((section) => section.id);
+
 function SectionHeading({ eyebrow, title, children, tone = 'light' }) {
     const dark = tone === 'dark';
 
@@ -195,6 +227,25 @@ function ContactRow({ icon, label, children, style }) {
 export default function Home({ school }) {
     const rootRef = useRef(null);
     useReveal(rootRef);
+    const activeSection = useActiveSection(SECTION_IDS);
+    const [menuOpen, setMenuOpen] = useState(false);
+
+    // Tutup menu ponsel dengan Escape atau saat layar melebar ke ukuran desktop.
+    useEffect(() => {
+        if (!menuOpen) return undefined;
+
+        const onKey = (event) => event.key === 'Escape' && setMenuOpen(false);
+        const desktop = window.matchMedia('(min-width: 768px)');
+        const onResize = () => desktop.matches && setMenuOpen(false);
+
+        document.addEventListener('keydown', onKey);
+        desktop.addEventListener('change', onResize);
+
+        return () => {
+            document.removeEventListener('keydown', onKey);
+            desktop.removeEventListener('change', onResize);
+        };
+    }, [menuOpen]);
 
     const schoolName = school?.name ?? 'Sekolah';
     const year = new Date().getFullYear();
@@ -207,42 +258,106 @@ export default function Home({ school }) {
         <div ref={rootRef} className="min-h-screen overflow-x-clip bg-[#f6f4f8] text-[#1e293b]">
             <Head title={schoolName} />
 
-            <header className="sticky top-0 z-30 border-b border-white/10 bg-[#2b1a33]/90 text-white backdrop-blur">
-                <div className="mx-auto flex max-w-6xl items-center gap-4 px-4 py-3 sm:px-6">
-                    <a href="#beranda" className="shrink-0 transition hover:opacity-85" aria-label="SADAR DIRI, ke atas">
+            <header className="sticky top-0 z-30 border-b border-white/10 bg-[#2b1a33] text-white md:bg-[#2b1a33]/90 md:backdrop-blur">
+                <div className="mx-auto flex max-w-6xl items-center gap-2 px-4 py-2.5 sm:px-6 md:gap-4 md:py-3">
+                    <a href="#beranda" onClick={() => setMenuOpen(false)} className="shrink-0 transition hover:opacity-85" aria-label="SADAR DIRI, ke atas">
                         <BrandLockup size={34} textSize={17} tone="light" gap={9} />
                     </a>
                     <nav aria-label="Bagian halaman" className="ml-auto hidden items-center gap-1 md:flex">
-                        {SECTIONS.map((section) => (
-                            <a
-                                key={section.id}
-                                href={`#${section.id}`}
-                                className="group relative rounded-full px-3.5 py-2 text-[14px] font-medium text-white/80 transition hover:bg-white/10 hover:text-white"
-                            >
-                                {section.label}
-                                <span className="absolute inset-x-3.5 bottom-1 h-0.5 origin-left scale-x-0 rounded-full bg-[#d9b8e3] transition-transform duration-300 group-hover:scale-x-100" aria-hidden="true" />
-                            </a>
-                        ))}
+                        {SECTIONS.map((section) => {
+                            const active = activeSection === section.id;
+
+                            return (
+                                <a
+                                    key={section.id}
+                                    href={`#${section.id}`}
+                                    aria-current={active ? 'location' : undefined}
+                                    className={`group relative rounded-full px-3.5 py-2 text-[14px] font-medium transition hover:bg-white/10 hover:text-white ${
+                                        active ? 'text-white' : 'text-white/75'
+                                    }`}
+                                >
+                                    {section.label}
+                                    <span
+                                        className={`absolute inset-x-3.5 bottom-1 h-0.5 origin-left rounded-full bg-[#d9b8e3] transition-transform duration-300 group-hover:scale-x-100 ${
+                                            active ? 'scale-x-100' : 'scale-x-0'
+                                        }`}
+                                        aria-hidden="true"
+                                    />
+                                </a>
+                            );
+                        })}
                     </nav>
                     <a
                         href="#masuk"
+                        onClick={() => setMenuOpen(false)}
                         className={`ml-auto inline-flex h-10 items-center rounded-full bg-white px-5 text-[14px] font-semibold text-[#7A4988] hover:bg-[#f3eaf6] md:ml-2 ${BUTTON_LIFT}`}
                     >
                         Masuk
                     </a>
+                    <button
+                        type="button"
+                        onClick={() => setMenuOpen((open) => !open)}
+                        aria-expanded={menuOpen}
+                        aria-controls="menu-ponsel"
+                        aria-label={menuOpen ? 'Tutup menu' : 'Buka menu'}
+                        className="flex h-10 w-10 items-center justify-center rounded-full bg-white/10 text-white transition hover:bg-white/20 active:scale-95 md:hidden"
+                    >
+                        <span className={`transition-transform duration-300 ${menuOpen ? 'rotate-90' : ''}`}>
+                            <Icon name={menuOpen ? 'close' : 'menu'} size={20} />
+                        </span>
+                    </button>
                 </div>
-                <nav aria-label="Bagian halaman" className="flex gap-1 overflow-x-auto px-3 pb-2 md:hidden">
-                    {SECTIONS.map((section) => (
-                        <a
-                            key={section.id}
-                            href={`#${section.id}`}
-                            className="shrink-0 rounded-full bg-white/10 px-3.5 py-1.5 text-[13px] font-medium text-white/90 transition hover:bg-white/20 active:scale-95"
-                        >
-                            {section.label}
-                        </a>
-                    ))}
-                </nav>
+
+                <div
+                    id="menu-ponsel"
+                    className={`grid transition-[grid-template-rows,opacity] duration-300 ease-out md:hidden ${
+                        menuOpen ? 'grid-rows-[1fr] opacity-100' : 'pointer-events-none grid-rows-[0fr] opacity-0'
+                    }`}
+                    inert={!menuOpen}
+                >
+                    <nav aria-label="Bagian halaman" className="overflow-hidden">
+                        <ul className="space-y-1 border-t border-white/10 px-3 pb-4 pt-2">
+                            {SECTIONS.map((section, index) => {
+                                const active = activeSection === section.id;
+
+                                return (
+                                    <li
+                                        key={section.id}
+                                        className={`transition duration-300 ${menuOpen ? 'translate-y-0 opacity-100' : '-translate-y-2 opacity-0'}`}
+                                        style={{ transitionDelay: menuOpen ? `${60 + index * 40}ms` : '0ms' }}
+                                    >
+                                        <a
+                                            href={`#${section.id}`}
+                                            onClick={() => setMenuOpen(false)}
+                                            aria-current={active ? 'location' : undefined}
+                                            className={`flex min-h-12 items-center gap-3 rounded-2xl px-3 text-[15px] font-semibold transition active:scale-[0.99] ${
+                                                active ? 'bg-white/15 text-white' : 'text-white/85 hover:bg-white/10'
+                                            }`}
+                                        >
+                                            <span className={`flex h-9 w-9 items-center justify-center rounded-xl ${active ? 'bg-white text-[#7A4988]' : 'bg-white/10 text-[#e9d3f0]'}`}>
+                                                <Icon name={section.icon} size={17} />
+                                            </span>
+                                            <span className="flex-1">{section.label}</span>
+                                            <Icon name="arrow-right" size={16} className="text-white/40" />
+                                        </a>
+                                    </li>
+                                );
+                            })}
+                        </ul>
+                    </nav>
+                </div>
             </header>
+
+            {menuOpen ? (
+                <button
+                    type="button"
+                    aria-label="Tutup menu"
+                    tabIndex={-1}
+                    onClick={() => setMenuOpen(false)}
+                    className="fixed inset-0 z-20 bg-[#1a0f20]/40 md:hidden"
+                    style={{ animation: 'sd-fade-in 200ms ease-out' }}
+                />
+            ) : null}
 
             <section id="beranda" className="relative isolate overflow-hidden">
                 <img
