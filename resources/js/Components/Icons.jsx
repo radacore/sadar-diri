@@ -61,7 +61,7 @@ const moodPalette = {
     1: { face: '#fecaca', ink: '#b91c1c' },
     2: { face: '#fed7aa', ink: '#c2410c' },
     3: { face: '#e2e8f0', ink: '#64748b' },
-    4: { face: '#e0e7ff', ink: '#4338ca' },
+    4: { face: '#ecdff0', ink: '#6b3f78' },
     5: { face: '#bbf7d0', ink: '#047857' },
 };
 
@@ -131,8 +131,8 @@ export function BrandMark({ size = 36, onDark = false, className = '', idSuffix 
                 <>
                     <defs>
                         <linearGradient id={gid} x1="6" y1="4" x2="42" y2="44" gradientUnits="userSpaceOnUse">
-                            <stop stopColor="#6B7FE0" />
-                            <stop offset="1" stopColor="#374987" />
+                            <stop stopColor="#A479B1" />
+                            <stop offset="1" stopColor="#4e2d5a" />
                         </linearGradient>
                     </defs>
                     <rect x="2" y="2" width="44" height="44" rx="13" fill={`url(#${gid})`} />
@@ -143,7 +143,7 @@ export function BrandMark({ size = 36, onDark = false, className = '', idSuffix 
             <circle cx="24" cy="11" r="3" fill="#fff" />
             <path d="M24 37V22" stroke="#fff" strokeWidth="3.6" strokeLinecap="round" />
             <path d="M24 27.5C23 21.5 18.5 17.8 11.5 17.8c.6 6.8 5.2 10.6 12.5 9.7Z" fill="#fff" />
-            <path d="M24 31.5c1-5 5-8.2 12.5-8.2-.5 6.3-5 9.8-12.5 8.2Z" fill="#C3CFF7" />
+            <path d="M24 31.5c1-5 5-8.2 12.5-8.2-.5 6.3-5 9.8-12.5 8.2Z" fill="#E9D3F0" />
         </svg>
     );
 }

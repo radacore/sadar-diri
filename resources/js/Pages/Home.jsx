@@ -21,7 +21,7 @@ const AUDIENCES = [
     {
         who: 'Untuk Guru BK',
         icon: 'users',
-        body: 'Alat untuk mendampingi siswa lebih dini, sebelum masalah menjadi besar.',
+        body: 'Media pendamping dan deteksi dini masalah siswa.',
         points: ['Membaca dan membalas jurnal', 'Memberi umpan balik refleksi', 'Memverifikasi prestasi', 'Menerima tanda peringatan dini'],
     },
 ];
@@ -93,12 +93,12 @@ const ACCESS = [
     {
         who: 'Admin sekolah',
         icon: 'settings',
-        can: 'Mengelola akun, kelas, dan pengaturan. Tidak memiliki akses untuk membaca jurnal, refleksi, maupun catatan konseling.',
+        can: 'Mengelola akun, kelas, dan pengaturan. Tidak memiliki akses untuk membaca jurnal, refleksi, maupun laporan konseling.',
     },
 ];
 
 const SAFEGUARDS = [
-    'Isi jurnal, refleksi, dan catatan konseling disimpan terenkripsi.',
+    'Isi jurnal, refleksi, dan laporan konseling disimpan terenkripsi.',
     'Setiap akses Guru BK ke data siswa tercatat dan dapat dilihat siswa.',
     'Laporan untuk sekolah hanya berupa angka rekap, tanpa nama dan isi data siswa.',
     'Siswa dapat mencabut persetujuan; fitur terkait langsung tertutup.',
@@ -596,7 +596,7 @@ export default function Home({ school }) {
                 <section id="privasi" className="scroll-mt-24 bg-[#2b1a33] px-4 py-16 text-white sm:px-6 sm:py-20">
                     <div className="mx-auto max-w-6xl">
                         <SectionHeading eyebrow="Privasi" title="Siapa dapat melihat data siswa" tone="dark">
-                            Data yang diisi siswa hanya dapat dibaca oleh pihak yang berwenang, sesuai perannya masing-masing.
+                            Data yang diisi siswa hanya dapat dibaca oleh siswa dan Guru BK kelasnya.
                         </SectionHeading>
 
                         <div className="mt-10 grid gap-4 md:grid-cols-3">

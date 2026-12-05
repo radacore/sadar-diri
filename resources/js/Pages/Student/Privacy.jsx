@@ -10,7 +10,7 @@ function Switch({ checked, onChange, label, hint, icon }) {
     return (
         <label className="flex min-h-14 cursor-pointer items-center justify-between gap-3 rounded-2xl bg-[#f8fafc] px-3 py-2">
             <span className="flex min-w-0 items-center gap-2.5">
-                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white text-[#3f51b5]">
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white text-[#7a4988]">
                     <Icon name={icon} size={17} />
                 </span>
                 <span className="min-w-0">
@@ -20,7 +20,7 @@ function Switch({ checked, onChange, label, hint, icon }) {
             </span>
             <span className="relative inline-flex h-6 w-11 shrink-0 items-center">
                 <input type="checkbox" className="peer sr-only" checked={checked} onChange={onChange} />
-                <span className="absolute inset-0 rounded-full bg-[#cbd5e1] transition peer-checked:bg-[#3f51b5]" aria-hidden="true" />
+                <span className="absolute inset-0 rounded-full bg-[#cbd5e1] transition peer-checked:bg-[#7a4988]" aria-hidden="true" />
                 <span className="absolute left-0.5 h-5 w-5 rounded-full bg-white shadow-sm transition peer-checked:translate-x-5" aria-hidden="true" />
             </span>
         </label>
@@ -182,7 +182,7 @@ export default function Privacy() {
                             <h2 className="text-[16px] font-bold leading-tight">Pengingat</h2>
                             <p className="mt-0.5 text-[11px] text-[#64748b]">Atur kapan Anda ingin diingatkan.</p>
                         </div>
-                        <Icon name="bell" size={18} className="mt-0.5 shrink-0 text-[#3f51b5]" />
+                        <Icon name="bell" size={18} className="mt-0.5 shrink-0 text-[#7a4988]" />
                     </div>
 
                     {loading || !preferences ? <Skeleton rows={4} /> : (
@@ -254,7 +254,7 @@ export default function Privacy() {
                 <div>
                     <PageSection title="Riwayat masalah">
                         {summaries.length === 0 ? (
-                            <p className="text-[12px] text-[#475569]">Belum ada ringkasan dari Guru BK.</p>
+                            <p className="text-[12px] text-[#475569]">Belum ada laporan konseling yang dibagikan Guru BK.</p>
                         ) : (
                             <div className="space-y-2">
                                 {summaries.map((item) => (
@@ -272,7 +272,7 @@ export default function Privacy() {
                             </div>
                         )}
                         <p className="text-[11px] leading-snug text-[#5b6b7f]">
-                            Catatan internal Guru BK tidak ditampilkan. Hanya ringkasan yang ditandai dapat dilihat siswa.
+                            Teknik konseling dan tindak lanjut dari Guru BK tidak ditampilkan. Hanya jenis dan uraian masalah yang diizinkan Guru BK yang tampil di sini.
                         </p>
                     </PageSection>
                 </div>

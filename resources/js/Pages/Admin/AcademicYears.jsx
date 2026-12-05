@@ -242,7 +242,7 @@ export default function AcademicYears() {
                                 setCarryCounselors(event.target.checked);
                                 setPreview(null);
                             }}
-                            className="mt-0.5 h-[18px] w-[18px] shrink-0 accent-[#3f51b5]"
+                            className="mt-0.5 h-[18px] w-[18px] shrink-0 accent-[#7a4988]"
                         />
                         <span>
                             <span className="font-semibold text-[#1e293b]">Ikutkan Guru BK pendamping</span>
@@ -258,7 +258,7 @@ export default function AcademicYears() {
                                 setCarryHomeroom(event.target.checked);
                                 setPreview(null);
                             }}
-                            className="mt-0.5 h-[18px] w-[18px] shrink-0 accent-[#3f51b5]"
+                            className="mt-0.5 h-[18px] w-[18px] shrink-0 accent-[#7a4988]"
                         />
                         <span>
                             <span className="font-semibold text-[#1e293b]">Salin wali kelas</span>
@@ -296,7 +296,7 @@ export default function AcademicYears() {
                         </div>
                     ))}
                     {preview ? (
-                        <div className="rounded-xl bg-[#e8eaf6] p-3 text-[12px] text-[#303f9f]">
+                        <div className="rounded-xl bg-[#f3eaf6] p-3 text-[12px] text-[#643a70]">
                             Pratinjau: {preview.students_moved} siswa dipindahkan, {preview.students_graduated} siswa diluluskan, {preview.counselors_carried ?? 0} penugasan Guru BK dan {preview.homerooms_carried ?? 0} wali kelas disalin.
                         </div>
                     ) : null}

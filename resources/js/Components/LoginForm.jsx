@@ -53,7 +53,7 @@ export default function LoginForm({ idPrefix = '' }) {
             <label className="flex items-center gap-2 text-[12px] text-[#475569]">
                 <input
                     type="checkbox"
-                    className="h-[18px] w-[18px] rounded-[6px] border-[1.5px] border-[#cbd5e1] accent-[#3f51b5]"
+                    className="h-[18px] w-[18px] rounded-[6px] border-[1.5px] border-[#cbd5e1] accent-[#7a4988]"
                     checked={form.remember}
                     onChange={(event) => setForm({ ...form, remember: event.target.checked })}
                 />

@@ -247,14 +247,14 @@ export default function Reports() {
                                     return (
                                         <div
                                             key={item.id}
-                                            className={`rounded-[18px] border p-3.5 ${ active ? 'border-[#3f51b5]/40 bg-[#f5f7ff]' : 'border-[#e2e8f0] bg-white' }`}
+                                            className={`rounded-[18px] border p-3.5 ${ active ? 'border-[#7a4988]/40 bg-[#faf6fb]' : 'border-[#e2e8f0] bg-white' }`}
                                         >
                                             <div className="flex items-center justify-between gap-2">
                                                 <p className="min-w-0 truncate text-[13px] font-semibold text-[#1e293b]">{item.name}</p>
                                                 <span className="shrink-0 text-[11px] text-[#64748b]">{item.students_count} siswa</span>
                                             </div>
-                                            <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-[#e8edf5]">
-                                                <div className="h-full rounded-full bg-[#3f51b5]" style={{ width: `${width}%` }} />
+                                            <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-[#eee8f1]">
+                                                <div className="h-full rounded-full bg-[#7a4988]" style={{ width: `${width}%` }} />
                                             </div>
                                         </div>
                                     );

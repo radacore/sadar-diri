@@ -22,7 +22,7 @@ import { Icon } from '../../Components/Icons';
 import UserAvatar from '../../Components/UserAvatar';
 import AppShell from '../../Layouts/AppShell';
 import { api } from '../../lib/api';
-import { SOCIAL_PLATFORMS, formatDate, initials, label, relative } from '../../lib/format';
+import { ADMISSION_PATHS, SOCIAL_AID, SOCIAL_PLATFORMS, formatDate, initials, label, relative } from '../../lib/format';
 
 const tabs = [
     { value: 'ringkasan', label: 'Ringkasan' },
@@ -69,6 +69,11 @@ const emptyBiodata = {
     dream: '',
     admission_class: '',
     admission_date: '',
+    admission_path: '',
+    kip_recipient: false,
+    kip_number: '',
+    pkh_recipient: false,
+    pkh_number: '',
     father_phone: '',
     mother_phone: '',
     father_name: '',
@@ -170,6 +175,11 @@ export default function StudentDetail({ studentId }) {
             dream: biodata.dream ?? '',
             admission_class: biodata.admission_class ?? '',
             admission_date: biodata.admission_date ?? '',
+            admission_path: biodata.admission_path ?? '',
+            kip_recipient: Boolean(biodata.kip_recipient),
+            kip_number: biodata.kip_number ?? '',
+            pkh_recipient: Boolean(biodata.pkh_recipient),
+            pkh_number: biodata.pkh_number ?? '',
             father_phone: biodata.father_phone ?? '',
             mother_phone: biodata.mother_phone ?? '',
             father_name: biodata.father_name ?? '',
@@ -316,15 +326,15 @@ export default function StudentDetail({ studentId }) {
         event.preventDefault();
 
         const decision = await confirm({
-            title: 'Simpan catatan konseling?',
+            title: 'Simpan laporan konseling?',
             description: note.visible_to_student
-                ? 'Ringkasan catatan akan terlihat oleh siswa.'
-                : 'Catatan terenkripsi dan hanya dapat dibaca Guru BK.',
+                ? 'Jenis dan uraian masalah akan terlihat oleh siswa.'
+                : 'Laporan terenkripsi dan hanya dapat dibaca Guru BK.',
             details: [
                 { label: 'Siswa', value: overview?.student?.name ?? '—' },
-                { label: 'Judul', value: note.title },
+                { label: 'Jenis masalah', value: note.title },
             ],
-            confirmLabel: 'Simpan catatan',
+            confirmLabel: 'Simpan laporan',
             tone: 'primary',
             icon: 'file',
         });
@@ -338,7 +348,7 @@ export default function StudentDetail({ studentId }) {
                 occurred_at: new Date().toISOString(),
                 ...note,
             });
-            toast.push('Catatan konseling tersimpan.');
+            toast.push('Laporan konseling tersimpan.');
             setNoteOpen(false);
             setNote({ title: '', summary: '', content: '', visible_to_student: false });
         } catch (error) {
@@ -377,7 +387,8 @@ export default function StudentDetail({ studentId }) {
             actions={
                 <>
                     <Button variant="ghost" onClick={() => (window.location.href = '/bk/siswa')}>Kembali</Button>
-                    <Button onClick={() => setNoteOpen(true)}>Tulis catatan</Button>
+                    <Button onClick={() => setNoteOpen(true)}>Tulis laporan konseling</Button>
+                    <Button variant="outline" onClick={() => (window.location.href = `/bk/catatan?student_id=${studentId}`)}>Lihat laporan konseling</Button>
                     <Button variant="outline" onClick={() => (window.location.href = '/bk/refleksi')}>Buat sesi refleksi</Button>
                     <Button variant="ghost" onClick={() => window.location.reload()}>Muat ulang</Button>
                 </>
@@ -472,7 +483,7 @@ export default function StudentDetail({ studentId }) {
                                         <ListRow
                                             onClick={() => setOpenJournal(openJournal === entry.id ? null : entry.id)}
                                             leading={
-                                                <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[#e8eaf6] text-[#3f51b5]">
+                                                <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[#f3eaf6] text-[#7a4988]">
                                                     <Icon name="book" size={17} />
                                                 </span>
                                             }
@@ -505,7 +516,7 @@ export default function StudentDetail({ studentId }) {
                                                     {entry.replies?.length ? (
                                                         <div className="space-y-2">
                                                             {entry.replies.map((reply) => (
-                                                                <div key={reply.id} className="rounded-2xl bg-[#e8eaf6] p-2.5">
+                                                                <div key={reply.id} className="rounded-2xl bg-[#f3eaf6] p-2.5">
                                                                     <p className="text-[12px] leading-relaxed">{reply.content}</p>
                                                                     <p className="mt-1 text-[10.5px] text-[#64748b]">
                                                                         {reply.counselor_name} · {formatDate(reply.created_at, true)}
@@ -727,6 +738,10 @@ export default function StudentDetail({ studentId }) {
                                 <div><dt className="font-semibold">Hobi</dt><dd className="break-words text-[#475569]">{biodataForm.hobby || '—'}</dd></div>
                                 <div><dt className="font-semibold">Cita-cita</dt><dd className="break-words text-[#475569]">{biodataForm.dream || '—'}</dd></div>
                                 <div><dt className="font-semibold">Diterima</dt><dd className="break-words text-[#475569]">{[biodataForm.admission_class, biodataForm.admission_date ? formatDate(biodataForm.admission_date) : null].filter(Boolean).join(' · ') || '—'}</dd></div>
+                                <div><dt className="font-semibold">Jalur masuk</dt><dd className="break-words text-[#475569]">{biodataForm.admission_path ? label('admissionPath', biodataForm.admission_path) : '—'}</dd></div>
+                                {SOCIAL_AID.map((aid) => (
+                                    <div key={aid.key}><dt className="font-semibold">Penerima {aid.label}</dt><dd className="tabular break-words text-[#475569]">{biodataForm[`${aid.key}_recipient`] ? ['Ya', biodataForm[`${aid.key}_number`]].filter(Boolean).join(' · ') : 'Tidak'}</dd></div>
+                                ))}
                                 <div><dt className="font-semibold">Ayah</dt><dd className="break-words text-[#475569]">{[biodataForm.father_name, biodataForm.father_occupation].filter(Boolean).join(' · ') || '—'}</dd></div>
                                 <div><dt className="font-semibold">Alamat ayah</dt><dd className="break-words text-[#475569]">{(biodataForm.father_address ?? biodataForm.parent_address) || '—'}</dd></div>
                                 <div><dt className="font-semibold">Ibu</dt><dd className="break-words text-[#475569]">{[biodataForm.mother_name, biodataForm.mother_occupation].filter(Boolean).join(' · ') || '—'}</dd></div>
@@ -953,6 +968,38 @@ export default function StudentDetail({ studentId }) {
                             <Input id="bio-admission-date" type="date" value={biodataForm.admission_date} onChange={(event) => setBiodataForm({ ...biodataForm, admission_date: event.target.value })} />
                         </Field>
                     </div>
+                    <Field label="Jalur masuk" htmlFor="bio-admission-path">
+                        <select id="bio-admission-path" className="sd-input" value={biodataForm.admission_path} onChange={(event) => setBiodataForm({ ...biodataForm, admission_path: event.target.value })}>
+                            <option value="">Pilih</option>
+                            {ADMISSION_PATHS.map((value) => (
+                                <option key={value} value={value}>{label('admissionPath', value)}</option>
+                            ))}
+                        </select>
+                    </Field>
+                    {SOCIAL_AID.map((aid) => (
+                        <div key={aid.key} className="grid grid-cols-2 gap-3">
+                            <Field label={`Penerima ${aid.label}?`} htmlFor={`bio-${aid.key}-recipient`}>
+                                <select
+                                    id={`bio-${aid.key}-recipient`}
+                                    className="sd-input"
+                                    value={biodataForm[`${aid.key}_recipient`] ? '1' : '0'}
+                                    onChange={(event) => setBiodataForm({
+                                        ...biodataForm,
+                                        [`${aid.key}_recipient`]: event.target.value === '1',
+                                        ...(event.target.value === '1' ? {} : { [`${aid.key}_number`]: '' }),
+                                    })}
+                                >
+                                    <option value="0">Tidak</option>
+                                    <option value="1">Ya</option>
+                                </select>
+                            </Field>
+                            {biodataForm[`${aid.key}_recipient`] ? (
+                                <Field label={`Nomor ${aid.label}`} htmlFor={`bio-${aid.key}-number`}>
+                                    <Input id={`bio-${aid.key}-number`} value={biodataForm[`${aid.key}_number`]} onChange={(event) => setBiodataForm({ ...biodataForm, [`${aid.key}_number`]: event.target.value })} placeholder={`No. kartu ${aid.label}`} />
+                                </Field>
+                            ) : null}
+                        </div>
+                    ))}
 
                     <p className="pt-2 text-[11px] font-bold uppercase tracking-[0.1em] text-[#64748b]">Orang tua</p>
                     <div className="grid grid-cols-2 gap-2">
@@ -1102,24 +1149,24 @@ export default function StudentDetail({ studentId }) {
             <Sheet
                 open={noteOpen}
                 onClose={() => setNoteOpen(false)}
-                title="Catatan konseling"
+                title="Laporan konseling"
                 footer={
                     <>
                         <Button variant="outline" className="flex-1" onClick={() => setNoteOpen(false)}>Batal</Button>
                         <Button type="submit" form="note-form" className="flex-1" disabled={busy}>
-                            {busy ? 'Menyimpan…' : 'Simpan catatan'}
+                            {busy ? 'Menyimpan…' : 'Simpan laporan'}
                         </Button>
                     </>
                 }
             >
                 <form id="note-form" onSubmit={saveNote} className="space-y-3">
-                    <Field label="Judul" required htmlFor="note-title">
-                        <Input id="note-title" value={note.title} onChange={(event) => setNote({ ...note, title: event.target.value })} required />
+                    <Field label="Jenis masalah" required htmlFor="note-title">
+                        <Input id="note-title" value={note.title} onChange={(event) => setNote({ ...note, title: event.target.value })} placeholder="mis. Masalah belajar" required />
                     </Field>
-                    <Field label="Ringkasan yang boleh dilihat siswa" htmlFor="note-summary" hint="Hanya ringkasan ini yang tampil di halaman siswa bila diizinkan.">
-                        <Textarea id="note-summary" rows={2} value={note.summary} onChange={(event) => setNote({ ...note, summary: event.target.value })} />
+                    <Field label="Uraian masalah" htmlFor="note-summary">
+                        <Textarea id="note-summary" rows={3} value={note.summary} onChange={(event) => setNote({ ...note, summary: event.target.value })} />
                     </Field>
-                    <Field label="Isi catatan" required htmlFor="note-content" hint="Terenkripsi dan hanya dapat dibaca Guru BK.">
+                    <Field label="Teknik konseling yang digunakan dan tindak lanjut" required htmlFor="note-content" hint="Terenkripsi dan hanya dapat dibaca Guru BK.">
                         <Textarea id="note-content" rows={5} value={note.content} onChange={(event) => setNote({ ...note, content: event.target.value })} required />
                     </Field>
                     <label className="flex min-h-11 items-center gap-2 text-[12px]">
@@ -1127,9 +1174,9 @@ export default function StudentDetail({ studentId }) {
                             type="checkbox"
                             checked={note.visible_to_student}
                             onChange={(event) => setNote({ ...note, visible_to_student: event.target.checked })}
-                            className="h-[18px] w-[18px] accent-[#3f51b5]"
+                            className="h-[18px] w-[18px] accent-[#7a4988]"
                         />
-                        Izinkan siswa melihat ringkasan ini
+                        Izinkan siswa melihat jenis dan uraian masalah
                     </label>
                 </form>
             </Sheet>

@@ -39,14 +39,14 @@ export default function Forgot() {
         <AuthLayout
             title="Lupa kata sandi"
             subtitle="Masukkan email terdaftar. Tautan reset berlaku 30 menit."
-            footer={<Link href="/masuk" className="font-semibold text-[#3f51b5]">Kembali ke halaman masuk</Link>}
+            footer={<Link href="/masuk" className="font-semibold text-[#7a4988]">Kembali ke halaman masuk</Link>}
         >
             <form onSubmit={submit} className="space-y-4">
                 <Field label="Email" required htmlFor="email">
                     <Input id="email" type="email" value={email} onChange={(event) => setEmail(event.target.value)} required />
                 </Field>
                 {message ? (
-                    <p role="status" className="rounded-xl bg-[#e8eaf6] px-3 py-2 text-[12px] text-[#303f9f]">{message}</p>
+                    <p role="status" className="rounded-xl bg-[#f3eaf6] px-3 py-2 text-[12px] text-[#643a70]">{message}</p>
                 ) : null}
                 <Button type="submit" variant="mauve" className="w-full" disabled={busy}>{busy ? 'Mengirim…' : 'Kirim tautan reset'}</Button>
             </form>

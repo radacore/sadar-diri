@@ -62,7 +62,7 @@ class CounselingNoteController extends Controller
             'student_id' => ['required', 'exists:users,id'],
             'title' => ['required', 'string', 'max:190'],
             'occurred_at' => ['required', 'date'],
-            'summary' => ['nullable', 'string', 'max:500'],
+            'summary' => ['nullable', 'string', 'max:5000'],
             'content' => ['required', 'string', 'max:10000'],
             'status' => ['nullable', Rule::in(['open', 'closed'])],
             'is_sensitive' => ['boolean'],
@@ -125,7 +125,7 @@ class CounselingNoteController extends Controller
         $data = $request->validate([
             'title' => ['sometimes', 'string', 'max:190'],
             'occurred_at' => ['sometimes', 'date'],
-            'summary' => ['nullable', 'string', 'max:500'],
+            'summary' => ['nullable', 'string', 'max:5000'],
             'content' => ['sometimes', 'string', 'max:10000'],
             'status' => ['sometimes', Rule::in(['open', 'closed'])],
             'is_sensitive' => ['sometimes', 'boolean'],

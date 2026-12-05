@@ -250,7 +250,7 @@ export default function Plan() {
                                 <div key={target.id} className="space-y-2">
                                 <ListRow
                                     leading={
-                                        <span className={`flex h-10 w-10 items-center justify-center rounded-full text-[12px] font-bold ${ target.status === 'achieved' ? 'bg-[#d1fae5] text-[#047857]' : 'bg-[#e8edf5] text-[#475569]' }`}>
+                                        <span className={`flex h-10 w-10 items-center justify-center rounded-full text-[12px] font-bold ${ target.status === 'achieved' ? 'bg-[#d1fae5] text-[#047857]' : 'bg-[#eee8f1] text-[#475569]' }`}>
                                             {target.status === 'achieved' ? <Icon name="check" size={16} /> : index + 1}
                                         </span>
                                     }
@@ -289,7 +289,7 @@ export default function Plan() {
                                                 <input
                                                     id={`step-${step.id}`}
                                                     type="checkbox"
-                                                    className="h-4 w-4 accent-[#3f51b5]"
+                                                    className="h-4 w-4 accent-[#7a4988]"
                                                     checked={Boolean(step.is_done)}
                                                     onChange={() => toggleStep(step)}
                                                 />

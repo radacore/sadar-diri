@@ -9,7 +9,7 @@
 
     <table role="presentation" cellpadding="0" cellspacing="0" style="margin:0 0 20px;">
         <tr>
-            <td style="border-radius:999px;background:#3f51b5;">
+            <td style="border-radius:999px;background:#7a4988;">
                 <a href="{{ $url }}" style="display:inline-block;padding:13px 26px;font-size:13px;font-weight:700;color:#ffffff;text-decoration:none;">Buat kata sandi baru</a>
             </td>
         </tr>

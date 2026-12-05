@@ -24,6 +24,7 @@ class CounselingNote extends Model
     {
         return [
             'occurred_at' => 'datetime',
+            'summary' => 'encrypted',
             'content' => 'encrypted',
             'is_sensitive' => 'boolean',
             'visible_to_student' => 'boolean',

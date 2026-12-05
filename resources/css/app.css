@@ -8,20 +8,20 @@
     --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
     --font-mono: 'JetBrains Mono', ui-monospace, monospace;
 
-    --color-primary: #3f51b5;
-    --color-primary-hover: #303f9f;
-    --color-primary-subtle: #e8eaf6;
-    --color-canvas: #eceff4;
+    --color-primary: #7a4988;
+    --color-primary-hover: #643a70;
+    --color-primary-subtle: #f3eaf6;
+    --color-canvas: #f3eff5;
     --color-surface: #ffffff;
     --color-surface-soft: #f8fafc;
     --color-surface-2: #f1f5f9;
-    --color-pill: #dfe5ef;
+    --color-pill: #ebe3ee;
     --color-ink: #1e293b;
     --color-ink-muted: #475569;
     --color-line: #e2e8f0;
     --color-line-strong: #cbd5e1;
-    --color-rail: #5c73db;
-    --color-sidebar: #374987;
+    --color-rail: #9a6aa8;
+    --color-sidebar: #4e2d5a;
     --color-success: #10b981;
     --color-success-text: #047857;
     --color-warning: #f59e0b;
@@ -61,7 +61,7 @@
 
     :focus-visible {
         outline: none;
-        box-shadow: 0 0 0 3px rgba(63, 81, 181, 0.22);
+        box-shadow: 0 0 0 3px rgba(122, 73, 136,  0.22);
         border-radius: 6px;
     }
 
@@ -119,13 +119,13 @@
     }
 
     .sd-btn-primary {
-        background: #374987;
+        background: #4e2d5a;
         color: #fff;
-        box-shadow: 0 6px 14px -8px rgba(55, 73, 135, 0.9);
+        box-shadow: 0 6px 14px -8px rgba(78, 45, 90,  0.9);
     }
 
     .sd-btn-primary:hover {
-        background: #2b3a6e;
+        background: #3d2449;
     }
 
     .sd-btn-mauve {
@@ -181,7 +181,7 @@
     .sd-btn-outline {
         background: #fff;
         color: var(--color-primary);
-        border: 1px solid #c7cdf0;
+        border: 1px solid #dcc7e3;
         box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
     }
 
@@ -199,7 +199,7 @@
     }
 
     .sd-btn-soft:hover {
-        background: #d7dcf5;
+        background: #e6d9eb;
     }
 
     .sd-btn-ghost {
@@ -255,7 +255,7 @@
     .sd-input:focus {
         background: #fff;
         border-color: var(--color-primary);
-        box-shadow: 0 0 0 3px rgba(63, 81, 181, 0.22);
+        box-shadow: 0 0 0 3px rgba(122, 73, 136,  0.22);
         outline: none;
     }
 
@@ -558,9 +558,9 @@
         color: #fff;
         background:
             radial-gradient(120% 90% at 100% 0%, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0) 58%),
-            linear-gradient(158deg, #4a5cc4 0%, #3f51b5 48%, #32418f 100%);
+            linear-gradient(158deg, #8a559a 0%, #7a4988 48%, #563262 100%);
         border: 1px solid rgba(255, 255, 255, 0.14);
-        box-shadow: 0 18px 38px -22px rgba(48, 63, 159, 0.9);
+        box-shadow: 0 18px 38px -22px rgba(100, 58, 112,  0.9);
     }
 
     /* Cincin dekoratif di pojok kanan bawah. */
@@ -579,9 +579,9 @@
 
     /* Varian netral untuk kartu status dan informasi. */
     .sd-hero--soft {
-        background: linear-gradient(150deg, #ffffff 0%, #f7f9ff 55%, #eef1ff 100%);
-        border: 1px solid rgba(92, 115, 219, 0.14);
-        box-shadow: 0 10px 30px -18px rgba(55, 73, 135, 0.5);
+        background: linear-gradient(150deg, #ffffff 0%, #faf7fb 55%, #f5eef7 100%);
+        border: 1px solid rgba(154, 106, 168,  0.14);
+        box-shadow: 0 10px 30px -18px rgba(78, 45, 90,  0.5);
     }
 
     .sd-hero-head {
@@ -659,7 +659,7 @@
     }
 
     .sd-hero--soft .sd-hero-tag {
-        border-color: rgba(92, 115, 219, 0.22);
+        border-color: rgba(154, 106, 168,  0.22);
         background: var(--color-primary-subtle);
         color: var(--color-primary);
     }
@@ -696,7 +696,7 @@
     }
 
     .sd-hero--soft .sd-hero-status {
-        border-color: rgba(92, 115, 219, 0.22);
+        border-color: rgba(154, 106, 168,  0.22);
         background: var(--color-primary-subtle);
         color: var(--color-primary);
     }
@@ -716,7 +716,7 @@
     /* Tombol di atas bidang primary dibuat putih solid. */
     .sd-hero--primary .sd-btn-outline {
         border-color: transparent;
-        box-shadow: 0 10px 20px -12px rgba(9, 16, 44, 0.7);
+        box-shadow: 0 10px 20px -12px rgba(26, 15, 32,  0.7);
     }
 
     .sd-tile {
@@ -745,8 +745,8 @@
     }
 
     .sd-list-row-active {
-        border-color: rgba(63, 81, 181, 0.35);
-        background: #f5f7ff;
+        border-color: rgba(122, 73, 136,  0.35);
+        background: #faf6fb;
     }
 
     .sd-sheet-list > * + * {
@@ -762,7 +762,7 @@
     }
 
     .sd-avatar {
-        background: linear-gradient(140deg, #5c73db, #374987);
+        background: linear-gradient(140deg, #9a6aa8, #4e2d5a);
         color: #fff;
     }
 
@@ -924,5 +924,24 @@
     select.sd-input:disabled {
         cursor: not-allowed;
         opacity: 0.6;
+    }
+}
+
+/* ==========================================================================
+   LATAR FOTO SEKOLAH DI PORTAL
+   Foto depan sekolah samar di belakang semua halaman portal (siswa, Guru BK,
+   admin). Lapisan gradasi menjaga teks dan kartu tetap mudah dibaca.
+   ========================================================================== */
+@layer components {
+    .sd-portal-bg {
+        position: fixed;
+        inset: 0;
+        z-index: -1;
+        pointer-events: none;
+        background-image:
+            linear-gradient(180deg, rgba(243, 239, 245, 0.78) 0%, rgba(243, 239, 245, 0.9) 40%, rgba(243, 239, 245, 0.97) 100%),
+            url('/images/sekolah-depan.webp');
+        background-size: cover;
+        background-position: center 30%;
     }
 }

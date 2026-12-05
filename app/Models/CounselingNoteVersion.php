@@ -13,7 +13,8 @@ class CounselingNoteVersion extends Model
 
     protected function casts(): array
     {
-        return ['snapshot' => 'array', 'created_at' => 'datetime'];
+        // Snapshot memuat isi catatan, jadi ikut dienkripsi.
+        return ['snapshot' => 'encrypted:array', 'created_at' => 'datetime'];
     }
 
     public function note(): BelongsTo

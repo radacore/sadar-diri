@@ -225,7 +225,7 @@ export default function Reflection() {
                                         <ListRow
                                             key={item.id}
                                             leading={
-                                                <span className={`flex h-10 w-10 items-center justify-center rounded-full ${ item.type === 'self' ? 'bg-[#e8eaf6] text-[#3f51b5]' : 'bg-[#e0f2fe] text-[#0369a1]' }`}>
+                                                <span className={`flex h-10 w-10 items-center justify-center rounded-full ${ item.type === 'self' ? 'bg-[#f3eaf6] text-[#7a4988]' : 'bg-[#e0f2fe] text-[#0369a1]' }`}>
                                                     <Icon name={item.type === 'self' ? 'book' : 'users'} size={17} />
                                                 </span>
                                             }

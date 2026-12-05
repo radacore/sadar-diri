@@ -5,7 +5,7 @@ import { Button, Card, Field, HeroCard, IconButton, Input, ListRow, PageSection,
 import ProfilePhoto from '../../Components/ProfilePhoto';
 import AppShell from '../../Layouts/AppShell';
 import { api } from '../../lib/api';
-import { SOCIAL_PLATFORMS, formatDate, label } from '../../lib/format';
+import { ADMISSION_PATHS, SOCIAL_AID, SOCIAL_PLATFORMS, formatDate, label } from '../../lib/format';
 
 export default function Profile() {
     const { auth } = usePage().props;
@@ -182,7 +182,7 @@ export default function Profile() {
                             aria-expanded={openSection === 'biodata'}
                             className="flex min-h-11 w-full items-center gap-3 text-left"
                         >
-                            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#e8eaf6] text-[#3f51b5]">
+                            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#f3eaf6] text-[#7a4988]">
                                 <Icon name="user" size={18} />
                             </span>
                             <span className="min-w-0 flex-1">
@@ -303,6 +303,38 @@ export default function Profile() {
                                                 <Input id="admission_date" className="h-11" type="date" value={biodata.admission_date ?? ''} onChange={(e) => setBiodata({ ...biodata, admission_date: e.target.value })} />
                                             </Field>
                                         </div>
+                                        <Field label="Jalur masuk" htmlFor="admission_path">
+                                            <Select id="admission_path" className="h-11" value={biodata.admission_path ?? ''} onChange={(e) => setBiodata({ ...biodata, admission_path: e.target.value })}>
+                                                <option value="">Pilih</option>
+                                                {ADMISSION_PATHS.map((value) => (
+                                                    <option key={value} value={value}>{label('admissionPath', value)}</option>
+                                                ))}
+                                            </Select>
+                                        </Field>
+                                        {SOCIAL_AID.map((aid) => (
+                                            <div key={aid.key} className="grid grid-cols-2 gap-3">
+                                                <Field label={`Penerima ${aid.label}?`} htmlFor={`${aid.key}_recipient`}>
+                                                    <Select
+                                                        id={`${aid.key}_recipient`}
+                                                        className="h-11"
+                                                        value={biodata[`${aid.key}_recipient`] ? '1' : '0'}
+                                                        onChange={(e) => setBiodata({
+                                                            ...biodata,
+                                                            [`${aid.key}_recipient`]: e.target.value === '1',
+                                                            ...(e.target.value === '1' ? {} : { [`${aid.key}_number`]: '' }),
+                                                        })}
+                                                    >
+                                                        <option value="0">Tidak</option>
+                                                        <option value="1">Ya</option>
+                                                    </Select>
+                                                </Field>
+                                                {biodata[`${aid.key}_recipient`] ? (
+                                                    <Field label={`Nomor ${aid.label}`} htmlFor={`${aid.key}_number`}>
+                                                        <Input id={`${aid.key}_number`} className="h-11" value={biodata[`${aid.key}_number`] ?? ''} onChange={(e) => setBiodata({ ...biodata, [`${aid.key}_number`]: e.target.value })} placeholder={`No. kartu ${aid.label}`} />
+                                                    </Field>
+                                                ) : null}
+                                            </div>
+                                        ))}
 
                                         <p className="pt-1 text-[11px] font-bold uppercase tracking-[0.1em] text-[#64748b]">Orang tua</p>
                                         <div className="grid grid-cols-2 gap-3">
@@ -455,7 +487,7 @@ export default function Profile() {
                             aria-expanded={openSection === 'self'}
                             className="flex min-h-11 w-full items-center gap-3 text-left"
                         >
-                            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#e8eaf6] text-[#3f51b5]">
+                            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#f3eaf6] text-[#7a4988]">
                                 <Icon name="sparkle" size={18} />
                             </span>
                             <span className="min-w-0 flex-1">
@@ -507,7 +539,7 @@ export default function Profile() {
                             aria-expanded={openSection === 'akun'}
                             className="flex min-h-11 w-full items-center gap-3 text-left"
                         >
-                            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#e8eaf6] text-[#3f51b5]">
+                            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#f3eaf6] text-[#7a4988]">
                                 <Icon name="lock" size={18} />
                             </span>
                             <span className="min-w-0 flex-1">
@@ -546,7 +578,7 @@ export default function Profile() {
                                 </form>
 
                                 <p className="text-[11px] leading-snug text-[#5b6b7f]">
-                                    Lupa kata sandi? <Link href="/lupa-sandi" className="font-semibold text-[#3f51b5]">Kirim tautan reset ke email Anda</Link>.
+                                    Lupa kata sandi? <Link href="/lupa-sandi" className="font-semibold text-[#7a4988]">Kirim tautan reset ke email Anda</Link>.
                                 </p>
                             </div>
                         ) : null}

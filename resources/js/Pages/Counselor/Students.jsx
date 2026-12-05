@@ -59,7 +59,7 @@ export default function Students() {
 
     return (
         <AppShell title="Siswa binaan" subtitle="Daftar siswa pada kelas yang Anda dampingi">
-            <div className="sticky top-0 z-20 -mx-4 bg-[#eceff4]/95 px-4 pb-2 pt-1 backdrop-blur">
+            <div className="sticky top-0 z-20 -mx-4 bg-[#f3eff5]/95 px-4 pb-2 pt-1 backdrop-blur">
                 <div className="relative">
                     <Icon
                         name="search"

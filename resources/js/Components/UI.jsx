@@ -40,7 +40,7 @@ export function ToastProvider({ children }) {
                         className={`sd-toast pointer-events-auto rounded-[18px] px-4 py-3 text-xs font-medium shadow-[0_12px_24px_-6px_rgba(15,23,42,0.1)] ${
                             item.tone === 'error'
                                 ? 'bg-[#7f1d1d] text-white'
-                                : 'bg-[#182235] text-white'
+                                : 'bg-[#2b1a33] text-white'
                         }`}
                     >
                         {item.message}
@@ -64,7 +64,7 @@ export function useToast() {
 const ConfirmContext = createContext(() => Promise.resolve(null));
 
 const confirmTones = {
-    primary: { bubble: 'bg-[#e8eaf6] text-[#3f51b5]', button: 'primary', icon: 'alert' },
+    primary: { bubble: 'bg-[#f3eaf6] text-[#7a4988]', button: 'primary', icon: 'alert' },
     success: { bubble: 'bg-[#d1fae5] text-[#047857]', button: 'success', icon: 'check' },
     danger: { bubble: 'bg-[#fee2e2] text-[#b91c1c]', button: 'danger', icon: 'alert' },
     warning: { bubble: 'bg-[#fef3c7] text-[#b45309]', button: 'warning', icon: 'alert' },
@@ -247,12 +247,12 @@ export function Button({ children, variant = 'primary', size = 'md', className =
 
 export function IconButton({ icon, label, variant = 'outline', size = 34, className = '', ...props }) {
     const tones = {
-        primary: 'bg-[#e8eaf6] text-[#3f51b5] hover:bg-[#d7dcf5]',
+        primary: 'bg-[#f3eaf6] text-[#7a4988] hover:bg-[#e6d9eb]',
         success: 'bg-[#d1fae5] text-[#047857] hover:bg-[#a7f3d0]',
         danger: 'bg-[#fee2e2] text-[#b91c1c] hover:bg-[#fecaca]',
         warning: 'bg-[#fef3c7] text-[#b45309] hover:bg-[#fde68a]',
         info: 'bg-[#e0f2fe] text-[#0369a1] hover:bg-[#bae6fd]',
-        outline: 'border border-[#e2e8f0] bg-white text-[#475569] hover:border-[#3f51b5] hover:text-[#3f51b5]',
+        outline: 'border border-[#e2e8f0] bg-white text-[#475569] hover:border-[#7a4988] hover:text-[#7a4988]',
     };
 
     return (
@@ -303,7 +303,7 @@ export function PasswordInput({ className = '', disabled = false, ...props }) {
                 aria-label={visible ? 'Sembunyikan kata sandi' : 'Tampilkan kata sandi'}
                 aria-pressed={visible}
                 title={visible ? 'Sembunyikan kata sandi' : 'Tampilkan kata sandi'}
-                className="absolute right-1.5 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full text-[#64748b] transition hover:bg-[#e8eaf6] hover:text-[#3f51b5] active:scale-95"
+                className="absolute right-1.5 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full text-[#64748b] transition hover:bg-[#f3eaf6] hover:text-[#7a4988] active:scale-95"
             >
                 <Icon name={visible ? 'eye-off' : 'eye'} size={18} />
             </button>
@@ -337,7 +337,7 @@ export function Badge({ tone = 'info', children }) {
         success: 'bg-[#d1fae5] text-[#065f46]',
         warning: 'bg-[#fef3c7] text-[#92400e]',
         danger: 'bg-[#fee2e2] text-[#991b1b]',
-        info: 'bg-[#e8eaf6] text-[#3f51b5]',
+        info: 'bg-[#f3eaf6] text-[#7a4988]',
         neutral: 'bg-[#f1f5f9] text-[#475569]',
     };
 
@@ -474,7 +474,7 @@ export function Pagination({
                             onClick={() => onPageChange?.(item)}
                             aria-current={item === page ? 'page' : undefined}
                             className={`h-8 min-w-[32px] rounded-full px-2 text-[11.5px] font-semibold transition ${
-                                item === page ? 'bg-[#3f51b5] text-white' : 'text-[#475569] hover:bg-[#e8eaf6]'
+                                item === page ? 'bg-[#7a4988] text-white' : 'text-[#475569] hover:bg-[#f3eaf6]'
                             }`}
                         >
                             {item}
@@ -526,7 +526,7 @@ export function Progress({ value = 0, label }) {
                 <span className="tabular font-semibold">{value}%</span>
             </div>
             <div className="h-2 w-full overflow-hidden rounded-full bg-[#e2e8f0]">
-                <div className="h-full rounded-full bg-[#3f51b5] transition-all" style={{ width: `${Math.min(100, Math.max(0, value))}%` }} />
+                <div className="h-full rounded-full bg-[#7a4988] transition-all" style={{ width: `${Math.min(100, Math.max(0, value))}%` }} />
             </div>
         </div>
     );
@@ -555,7 +555,7 @@ export function MoodPicker({ value, onChange }) {
                         onClick={() => onChange(option.value)}
                         className={`flex min-h-[68px] flex-col items-center justify-center gap-1.5 rounded-[16px] border px-1 py-2 text-center text-[10px] font-semibold leading-[1.15] transition ${
                             active
-                                ? 'border-2 border-[#3f51b5] bg-[#e8eaf6] text-[#1e293b] shadow-[0_2px_8px_rgba(63,81,181,0.18)]'
+                                ? 'border-2 border-[#7a4988] bg-[#f3eaf6] text-[#1e293b] shadow-[0_2px_8px_rgba(122,73,136,0.18)]'
                                 : 'border-[#e2e8f0] bg-white text-[#475569] hover:border-[#cbd5e1]'
                         }`}
                     >
@@ -611,7 +611,7 @@ export function HeroCard({ eyebrow, title, description, meta, aside, tone = 'pri
 export function StatTile({ label, value, hint, tone = 'default', icon }) {
     const tones = {
         default: 'text-[#1e293b]',
-        primary: 'text-[#3f51b5]',
+        primary: 'text-[#7a4988]',
         success: 'text-[#047857]',
         warning: 'text-[#b45309]',
         danger: 'text-[#b91c1c]',
@@ -657,7 +657,7 @@ export function ListRow({ leading, title, subtitle, meta, trailing, onClick, hre
 
 export function Chip({ active = false, onClick, children, tone = 'neutral' }) {
     const tones = {
-        neutral: active ? 'border-[#3f51b5] bg-[#3f51b5] text-white' : 'border-[#e2e8f0] bg-white text-[#475569]',
+        neutral: active ? 'border-[#7a4988] bg-[#7a4988] text-white' : 'border-[#e2e8f0] bg-white text-[#475569]',
         danger: active ? 'border-[#b91c1c] bg-[#b91c1c] text-white' : 'border-[#fecaca] bg-[#fef2f2] text-[#b91c1c]',
         success: active ? 'border-[#047857] bg-[#047857] text-white' : 'border-[#bbf7d0] bg-[#ecfdf5] text-[#047857]',
     };
@@ -676,7 +676,7 @@ export function Chip({ active = false, onClick, children, tone = 'neutral' }) {
 
 export function Segmented({ options, value, onChange, className = '' }) {
     return (
-        <div className={`flex gap-1 rounded-full bg-[#e8edf5] p-1 ${className}`} role="tablist">
+        <div className={`flex gap-1 rounded-full bg-[#eee8f1] p-1 ${className}`} role="tablist">
             {options.map((option) => {
                 const active = value === option.value;
 
@@ -740,7 +740,7 @@ export function Sheet({ open, onClose, title, children, footer }) {
     );
 }
 
-export function ProgressRing({ value = 0, size = 72, stroke = 8, label, tone = '#3f51b5' }) {
+export function ProgressRing({ value = 0, size = 72, stroke = 8, label, tone = '#7a4988' }) {
     const clamped = Math.min(100, Math.max(0, value));
     const radius = (size - stroke) / 2;
     const circumference = 2 * Math.PI * radius;
@@ -748,7 +748,7 @@ export function ProgressRing({ value = 0, size = 72, stroke = 8, label, tone = '
     return (
         <div className="relative inline-flex items-center justify-center" style={{ width: size, height: size }}>
             <svg width={size} height={size} className="-rotate-90" aria-hidden="true">
-                <circle cx={size / 2} cy={size / 2} r={radius} fill="none" stroke="#e8edf5" strokeWidth={stroke} />
+                <circle cx={size / 2} cy={size / 2} r={radius} fill="none" stroke="#eee8f1" strokeWidth={stroke} />
                 <circle
                     cx={size / 2}
                     cy={size / 2}

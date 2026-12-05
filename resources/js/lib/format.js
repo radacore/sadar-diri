@@ -22,6 +22,13 @@ export const labels = {
         tiri: 'Anak tiri',
         wali: 'Wali',
     },
+    admissionPath: {
+        zonasi: 'Zonasi / domisili',
+        afirmasi: 'Afirmasi',
+        prestasi: 'Prestasi',
+        mutasi: 'Perpindahan tugas orang tua',
+        lainnya: 'Lainnya',
+    },
     journal: { abc: 'Curhat ABC' },
     journalStatus: { draft: 'Draf', published: 'Terbit' },
     reflection: { self: 'Mandiri', guided: 'Terbimbing' },
@@ -62,6 +69,13 @@ export const labels = {
         tip_article: 'Artikel tips',
     },
 };
+
+export const ADMISSION_PATHS = Object.keys(labels.admissionPath);
+
+export const SOCIAL_AID = [
+    { key: 'kip', label: 'KIP' },
+    { key: 'pkh', label: 'PKH' },
+];
 
 export function label(group, value) {
     return labels[group]?.[value] ?? value ?? '—';

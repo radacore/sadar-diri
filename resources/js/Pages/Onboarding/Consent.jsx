@@ -54,7 +54,7 @@ export default function Consent({ version }) {
                 <ul className="mt-3 space-y-2 text-[13px]">
                     {points.map((point) => (
                         <li key={point} className="flex gap-2">
-                            <span aria-hidden="true" className="mt-[6px] h-1.5 w-1.5 shrink-0 rounded-full bg-[#3f51b5]" />
+                            <span aria-hidden="true" className="mt-[6px] h-1.5 w-1.5 shrink-0 rounded-full bg-[#7a4988]" />
                             <span>{point}</span>
                         </li>
                     ))}
@@ -66,7 +66,7 @@ export default function Consent({ version }) {
                     type="checkbox"
                     checked={accepted}
                     onChange={(event) => setAccepted(event.target.checked)}
-                    className="mt-[2px] h-[18px] w-[18px] rounded-[6px] border-[1.5px] border-[#cbd5e1] accent-[#3f51b5]"
+                    className="mt-[2px] h-[18px] w-[18px] rounded-[6px] border-[1.5px] border-[#cbd5e1] accent-[#7a4988]"
                 />
                 <span>Saya menyetujui pemrosesan data psikologis saya sesuai ringkasan di atas.</span>
             </label>

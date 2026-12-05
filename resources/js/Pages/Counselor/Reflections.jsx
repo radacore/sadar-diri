@@ -283,7 +283,7 @@ export default function Reflections() {
             >
                 {detail ? (
                     <div className="space-y-4">
-                        <div className="rounded-2xl bg-[#f5f7ff] p-3.5">
+                        <div className="rounded-2xl bg-[#faf6fb] p-3.5">
                             <div className="flex flex-wrap items-center gap-1.5">
                                 <Badge tone={statusTone[detail.status] ?? 'info'}>
                                     {statusLabel[detail.status] ?? detail.status}
@@ -350,7 +350,7 @@ export default function Reflections() {
                                                     ) : null}
                                                 />
                                                 {editing ? (
-                                                    <div className="rounded-2xl border border-[#dbe2f2] bg-[#f8faff] p-3">
+                                                    <div className="rounded-2xl border border-[#e7dceb] bg-[#fbf8fc] p-3">
                                                         <Field label="Umpan balik" required htmlFor={`feedback-${student.id}`}>
                                                             <Textarea
                                                                 id={`feedback-${student.id}`}

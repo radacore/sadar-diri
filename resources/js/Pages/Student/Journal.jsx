@@ -320,7 +320,7 @@ export default function Journal() {
                                     type="checkbox"
                                     checked={followUp}
                                     onChange={(event) => setFollowUp(event.target.checked)}
-                                    className="mt-0.5 h-[18px] w-[18px] shrink-0 accent-[#3f51b5]"
+                                    className="mt-0.5 h-[18px] w-[18px] shrink-0 accent-[#7a4988]"
                                 />
                                 <span className="min-w-0">
                                     <span className="block text-[12.5px] font-semibold text-[#1e293b]">Minta Guru BK menindaklanjuti</span>
@@ -342,9 +342,9 @@ export default function Journal() {
                         </section>
 
 
-                        <div className="flex gap-3 rounded-[18px] bg-[#e8eaf6] p-4">
-                            <Icon name="shield" size={18} className="shrink-0 text-[#303f9f]" />
-                            <p className="text-[11.5px] leading-relaxed text-[#303f9f]">
+                        <div className="flex gap-3 rounded-[18px] bg-[#f3eaf6] p-4">
+                            <Icon name="shield" size={18} className="shrink-0 text-[#643a70]" />
+                            <p className="text-[11.5px] leading-relaxed text-[#643a70]">
                                 Jurnal ini bukan penilaian. Guru BK membacanya hanya untuk mendampingi, dan setiap
                                 pembukaan tercatat di halaman Privasi.
                             </p>
@@ -437,7 +437,7 @@ export default function Journal() {
                                         <ListRow
                                             onClick={() => toggleEntry(entry)}
                                             leading={
-                                                <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[#e8eaf6] text-[#3f51b5]">
+                                                <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[#f3eaf6] text-[#7a4988]">
                                                     <Icon name="book" size={17} />
                                                 </span>
                                             }
@@ -479,7 +479,7 @@ export default function Journal() {
                                                             {detail?.replies?.length ? (
                                                                 <div className="space-y-2">
                                                                     {detail.replies.map((reply) => (
-                                                                        <div key={reply.id} className="rounded-2xl bg-[#e8eaf6] p-3">
+                                                                        <div key={reply.id} className="rounded-2xl bg-[#f3eaf6] p-3">
                                                                             <p className="text-[12px] leading-relaxed text-[#1e293b]">{reply.content}</p>
                                                                             <p className="mt-1 text-[10.5px] text-[#64748b]">
                                                                                 {reply.counselor_name} · {formatDate(reply.created_at, true)}

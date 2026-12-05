@@ -144,7 +144,7 @@ export default function Settings() {
                                         type="checkbox"
                                         checked={Boolean(settings.feature[key])}
                                         onChange={(event) => setSettings({ ...settings, feature: { ...settings.feature, [key]: event.target.checked } })}
-                                        className="h-[18px] w-[18px] accent-[#3f51b5]"
+                                        className="h-[18px] w-[18px] accent-[#7a4988]"
                                     />
                                 </label>
                             ))}

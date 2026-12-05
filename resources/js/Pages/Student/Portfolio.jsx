@@ -295,7 +295,7 @@ export default function Portfolio() {
                                                     {attachment.original_name}
                                                 </a>
                                             ))}
-                                            <label className="inline-flex min-h-11 cursor-pointer items-center rounded-full border border-dashed border-[#cbd5e1] px-3 text-[11px] font-semibold text-[#475569] hover:border-[#3f51b5] hover:text-[#3f51b5]">
+                                            <label className="inline-flex min-h-11 cursor-pointer items-center rounded-full border border-dashed border-[#cbd5e1] px-3 text-[11px] font-semibold text-[#475569] hover:border-[#7a4988] hover:text-[#7a4988]">
                                                 <Icon name="plus" size={14} className="mr-1" />
                                                 Unggah bukti
                                                 <input

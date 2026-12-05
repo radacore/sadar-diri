@@ -14,7 +14,7 @@ export default function UserAvatar({ name, url, size = 40, className = '' }) {
             <img
                 src={url}
                 alt={name ? `Foto ${name}` : 'Foto profil'}
-                className={`shrink-0 rounded-full bg-[#e8eaf6] object-cover ${className}`}
+                className={`shrink-0 rounded-full bg-[#f3eaf6] object-cover ${className}`}
                 style={style}
                 onError={() => setFailedUrl(url)}
             />

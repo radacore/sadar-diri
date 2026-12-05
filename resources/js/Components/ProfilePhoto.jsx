@@ -83,7 +83,7 @@ export default function ProfilePhoto({ name, url, size = 72 }) {
                     onClick={() => inputRef.current?.click()}
                     disabled={busy}
                     aria-label={current ? 'Ganti foto profil' : 'Unggah foto profil'}
-                    className="absolute -bottom-1 -right-1 flex h-8 w-8 items-center justify-center rounded-full bg-[#3f51b5] text-white shadow-md ring-2 ring-white transition active:scale-95 disabled:opacity-60"
+                    className="absolute -bottom-1 -right-1 flex h-8 w-8 items-center justify-center rounded-full bg-[#7a4988] text-white shadow-md ring-2 ring-white transition active:scale-95 disabled:opacity-60"
                 >
                     {busy ? (
                         <span className="h-3.5 w-3.5 animate-spin rounded-full border-2 border-white/40 border-t-white" aria-hidden="true" />

@@ -75,7 +75,7 @@ export default function Reset() {
                         Tautan yang Anda buka tidak valid atau sudah terpotong. Minta tautan baru dari halaman lupa kata sandi.
                     </p>
                     <Link href="/lupa-sandi" className="sd-btn sd-btn-primary w-full">Minta tautan baru</Link>
-                    <Link href="/masuk" className="block text-center text-[12px] font-semibold text-[#3f51b5]">Kembali ke masuk</Link>
+                    <Link href="/masuk" className="block text-center text-[12px] font-semibold text-[#7a4988]">Kembali ke masuk</Link>
                 </div>
             </AuthLayout>
         );
@@ -153,7 +153,7 @@ export default function Reset() {
                     <p
                         role="status"
                         className={`rounded-xl px-3 py-2 text-[12px] ${
-                            errors && Object.keys(errors).length > 0 ? 'bg-[#fee2e2] text-[#991b1b]' : 'bg-[#e8eaf6] text-[#303f9f]'
+                            errors && Object.keys(errors).length > 0 ? 'bg-[#fee2e2] text-[#991b1b]' : 'bg-[#f3eaf6] text-[#643a70]'
                         }`}
                     >
                         {message}
@@ -170,7 +170,7 @@ export default function Reset() {
                     </p>
                 ) : null}
 
-                <Link href="/masuk" className="block text-center text-[12px] font-semibold text-[#3f51b5]">Kembali ke masuk</Link>
+                <Link href="/masuk" className="block text-center text-[12px] font-semibold text-[#7a4988]">Kembali ke masuk</Link>
             </form>
         </AuthLayout>
     );

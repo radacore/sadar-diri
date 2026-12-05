@@ -149,7 +149,7 @@ export default function Dashboard() {
                                                 className="w-full max-w-[26px] rounded-full"
                                                 style={{
                                                     height: `${Math.max(10, point.intensity * 9)}px`,
-                                                    background: point.valence === 'positive' ? '#3f51b5' : '#b45309',
+                                                    background: point.valence === 'positive' ? '#7a4988' : '#b45309',
                                                 }}
                                             />
                                         ) : (
@@ -172,7 +172,7 @@ export default function Dashboard() {
                     ) : data?.last_journal ? (
                         <ListRow
                             leading={
-                                <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[#e8eaf6] text-[#3f51b5]">
+                                <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[#f3eaf6] text-[#7a4988]">
                                     <Icon name="book" size={18} />
                                 </span>
                             }
@@ -225,11 +225,11 @@ export default function Dashboard() {
                     )}
                 </PageSection>
 
-                <div className="rounded-[18px] bg-[#e8eaf6] p-4">
-                    <p className="flex items-center gap-2 text-[12px] font-semibold text-[#303f9f]">
+                <div className="rounded-[18px] bg-[#f3eaf6] p-4">
+                    <p className="flex items-center gap-2 text-[12px] font-semibold text-[#643a70]">
                         <Icon name="shield" size={16} /> Data Anda terlindungi
                     </p>
-                    <p className="mt-1 text-[11.5px] leading-relaxed text-[#303f9f]">
+                    <p className="mt-1 text-[11.5px] leading-relaxed text-[#643a70]">
                         Hanya Guru BK kelas Anda yang dapat membaca jurnal. Setiap akses tercatat.
                     </p>
                 </div>

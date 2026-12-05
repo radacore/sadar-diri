@@ -332,7 +332,7 @@ export default function Users() {
                 </div>
 
                 {filters.class_id ? (
-                    <div className="mx-4 mb-3 flex flex-wrap items-center gap-2 rounded-xl bg-[#eef2ff] px-3 py-2 text-[12px] text-[#303f9f] sm:mx-0">
+                    <div className="mx-4 mb-3 flex flex-wrap items-center gap-2 rounded-xl bg-[#f5eef7] px-3 py-2 text-[12px] text-[#643a70] sm:mx-0">
                         <span>Menampilkan siswa kelas <strong>{classes.find((item) => String(item.id) === String(filters.class_id))?.name ?? `#${filters.class_id}`}</strong></span>
                         <button type="button" className="font-semibold underline" onClick={() => changeClassFilter('')}>Hapus filter</button>
                     </div>
@@ -460,7 +460,7 @@ export default function Users() {
                             <PasswordInput id="password" value={form.password} onChange={(event) => setForm({ ...form, password: event.target.value })} required minLength={10} />
                             <button
                                 type="button"
-                                className="mt-1.5 text-[11.5px] font-semibold text-[#3f51b5] hover:underline"
+                                className="mt-1.5 text-[11.5px] font-semibold text-[#7a4988] hover:underline"
                                 onClick={() => setForm({ ...form, password: randomPassword() })}
                             >
                                 Buat kata sandi otomatis

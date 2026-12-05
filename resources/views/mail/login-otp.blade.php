@@ -8,7 +8,7 @@
 
     <div style="background:#f1f5f9;border-radius:18px;padding:22px;text-align:center;">
         <p style="margin:0 0 6px;font-size:11px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:#64748b;">Kode 6 digit</p>
-        <p style="margin:0;font-family:'SFMono-Regular',Menlo,Consolas,monospace;font-size:34px;font-weight:700;letter-spacing:0.32em;color:#3f51b5;">{{ $code }}</p>
+        <p style="margin:0;font-family:'SFMono-Regular',Menlo,Consolas,monospace;font-size:34px;font-weight:700;letter-spacing:0.32em;color:#7a4988;">{{ $code }}</p>
     </div>
 
     <p style="margin:20px 0 0;font-size:12px;line-height:1.6;color:#475569;">

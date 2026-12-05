@@ -72,7 +72,7 @@ export default function TwoFactor({ maskedEmail, resendSeconds = 0, devCode = nu
         >
             <form onSubmit={submit} className="space-y-4">
                 {devCode ? (
-                    <p role="status" className="rounded-xl bg-[#e8eaf6] px-3 py-2 text-[12px] leading-relaxed text-[#303f9f]">
+                    <p role="status" className="rounded-xl bg-[#f3eaf6] px-3 py-2 text-[12px] leading-relaxed text-[#643a70]">
                         Kode pengembangan: <b className="tabular tracking-[0.2em]">{devCode}</b>
                     </p>
                 ) : null}
@@ -110,11 +110,11 @@ export default function TwoFactor({ maskedEmail, resendSeconds = 0, devCode = nu
                     type="button"
                     onClick={resend}
                     disabled={wait > 0}
-                    className="text-[12px] font-semibold text-[#3f51b5] disabled:text-[#94a3b8]"
+                    className="text-[12px] font-semibold text-[#7a4988] disabled:text-[#94a3b8]"
                 >
                     {wait > 0 ? `Kirim ulang dalam ${wait} detik` : 'Kirim ulang kode'}
                 </button>
-                <a href="/masuk" className="text-[11.5px] text-[#475569] hover:text-[#3f51b5]">Kembali ke halaman masuk</a>
+                <a href="/masuk" className="text-[11.5px] text-[#475569] hover:text-[#7a4988]">Kembali ke halaman masuk</a>
             </div>
         </AuthLayout>
     );

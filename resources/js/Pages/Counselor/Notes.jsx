@@ -29,7 +29,9 @@ export default function Notes() {
     const [open, setOpen] = useState(false);
     const [busy, setBusy] = useState(false);
     const [query, setQuery] = useState('');
-    const [studentFilter, setStudentFilter] = useState('');
+    // Dibuka dari profil siswa atau alert: /bk/catatan?student_id=ID langsung memfilter siswa tersebut.
+    const [studentFilter, setStudentFilter] = useState(() => new URLSearchParams(window.location.search).get('student_id') ?? '');
+    const [detail, setDetail] = useState(null);
     const [form, setForm] = useState({
         student_id: '',
         title: '',
@@ -62,13 +64,13 @@ export default function Notes() {
         event.preventDefault();
 
         const decision = await confirm({
-            title: 'Simpan catatan konseling?',
-            description: 'Catatan ini akan tersimpan sebagai catatan privat Guru BK.',
+            title: 'Simpan laporan konseling?',
+            description: 'Laporan tersimpan terenkripsi dan dapat dibuka kembali di halaman Laporan Konseling.',
             details: [
                 { label: 'Siswa', value: students.find((item) => String(item.id) === String(form.student_id))?.name ?? '—' },
-                { label: 'Judul', value: form.title || '—' },
+                { label: 'Jenis masalah', value: form.title || '—' },
             ],
-            confirmLabel: 'Simpan catatan',
+            confirmLabel: 'Simpan laporan',
             tone: 'primary',
             icon: 'file',
         });
@@ -83,7 +85,7 @@ export default function Notes() {
                 occurred_at: new Date().toISOString(),
                 status: 'open',
             });
-            toast.push('Catatan konseling tersimpan.');
+            toast.push('Laporan konseling tersimpan.');
             setOpen(false);
             setForm({ student_id: '', title: '', summary: '', content: '', visible_to_student: false, is_sensitive: false });
             await load();
@@ -91,6 +93,29 @@ export default function Notes() {
             toast.push(error.message, 'error');
         } finally {
             setBusy(false);
+        }
+    };
+
+    const openNote = async (note) => {
+        if (note.is_sensitive) {
+            const decision = await confirm({
+                title: 'Buka laporan sensitif?',
+                description: 'Laporan ini ditandai sensitif. Setiap pembukaan tercatat di log akses.',
+                confirmLabel: 'Buka laporan',
+                tone: 'warning',
+                icon: 'shield',
+            });
+            if (!decision) return;
+        }
+
+        setDetail({ note, data: null });
+
+        try {
+            const response = await api.get(`/api/counselor/counseling-notes/${note.id}${note.is_sensitive ? '?confirm_sensitive=1' : ''}`);
+            setDetail({ note, data: response.data });
+        } catch (error) {
+            toast.push(error.message, 'error');
+            setDetail(null);
         }
     };
 
@@ -104,9 +129,9 @@ export default function Notes() {
 
     return (
         <AppShell
-            title="Catatan konseling"
-            subtitle="Catatan privat Guru BK, terpisah dari jurnal siswa"
-            actions={<Button className="min-h-[44px]" onClick={() => setOpen(true)}>Tulis catatan</Button>}
+            title="Laporan Konseling"
+            subtitle="Laporan konseling tiap siswa, tersimpan terenkripsi dan hanya dapat dibaca Guru BK"
+            actions={<Button className="min-h-[44px]" onClick={() => setOpen(true)}>Tulis laporan</Button>}
         >
             <div className="space-y-4">
                 <div className="relative">
@@ -116,9 +141,9 @@ export default function Notes() {
                     <Input
                         value={query}
                         onChange={(event) => setQuery(event.target.value)}
-                        placeholder="Cari judul atau nama siswa"
+                        placeholder="Cari jenis masalah atau nama siswa"
                         className="pl-9"
-                        aria-label="Cari catatan"
+                        aria-label="Cari laporan"
                     />
                 </div>
 
@@ -140,15 +165,15 @@ export default function Notes() {
                 {loading ? <Skeleton rows={5} /> : notes.length === 0 ? (
                     <div className="rounded-[22px] border border-[#e2e8f0] bg-white">
                         <EmptyState
-                            title="Belum ada catatan"
-                            description="Catatan konseling hanya dapat dibaca Guru BK."
-                            action={<Button className="min-h-[44px]" onClick={() => setOpen(true)}>Tulis catatan</Button>}
+                            title="Belum ada laporan"
+                            description="Laporan konseling hanya dapat dibaca Guru BK."
+                            action={<Button className="min-h-[44px]" onClick={() => setOpen(true)}>Tulis laporan</Button>}
                         />
                     </div>
                 ) : visibleNotes.length === 0 ? (
                     <div className="rounded-[22px] border border-[#e2e8f0] bg-white">
                         <EmptyState
-                            title="Tidak ada catatan cocok"
+                            title="Tidak ada laporan cocok"
                             description="Ubah kata kunci atau pilih siswa lain."
                             action={
                                 <Button
@@ -166,13 +191,14 @@ export default function Notes() {
                     </div>
                 ) : (
                     <PageSection
-                        title="Catatan"
-                        action={<span className="text-[11px] font-semibold text-[#64748b]">{visibleNotes.length} catatan</span>}
+                        title="Laporan"
+                        action={<span className="text-[11px] font-semibold text-[#64748b]">{visibleNotes.length} laporan</span>}
                     >
                         <div className="grid grid-cols-1 gap-2">
                             {visibleNotes.map((note) => (
                                 <ListRow
                                     key={note.id}
+                                    onClick={() => openNote(note)}
                                     leading={
                                         <span className="sd-avatar flex h-10 w-10 items-center justify-center rounded-full text-[12px] font-bold">
                                             {initials(note.student.name)}
@@ -186,7 +212,7 @@ export default function Notes() {
                                                 {note.status === 'open' ? 'Berlangsung' : 'Selesai'}
                                             </Badge>
                                             <Badge tone={note.visible_to_student ? 'info' : 'neutral'}>
-                                                {note.visible_to_student ? 'Ringkasan terlihat siswa' : 'Privat'}
+                                                {note.visible_to_student ? 'Terlihat siswa' : 'Privat'}
                                             </Badge>
                                             {note.is_sensitive ? <Badge tone="danger">Sensitif</Badge> : null}
                                         </>
@@ -201,12 +227,12 @@ export default function Notes() {
             <Sheet
                 open={open}
                 onClose={() => setOpen(false)}
-                title="Catatan konseling baru"
+                title="Laporan konseling baru"
                 footer={
                     <>
                         <Button variant="outline" className="flex-1 min-h-[44px]" onClick={() => setOpen(false)}>Batal</Button>
                         <Button type="submit" form="counseling-form" className="flex-1 min-h-[44px]" disabled={busy}>
-                            {busy ? 'Menyimpan…' : 'Simpan catatan'}
+                            {busy ? 'Menyimpan…' : 'Simpan laporan'}
                         </Button>
                     </>
                 }
@@ -223,13 +249,13 @@ export default function Notes() {
                             {students.map((item) => <option key={item.id} value={item.id}>{item.name} — {item.class?.name}</option>)}
                         </Select>
                     </Field>
-                    <Field label="Judul" required htmlFor="title">
-                        <Input id="title" value={form.title} onChange={(event) => setForm({ ...form, title: event.target.value })} required />
+                    <Field label="Jenis masalah" required htmlFor="title">
+                        <Input id="title" value={form.title} onChange={(event) => setForm({ ...form, title: event.target.value })} placeholder="mis. Masalah belajar" required />
                     </Field>
-                    <Field label="Ringkasan untuk siswa" htmlFor="summary">
-                        <Textarea id="summary" rows={2} value={form.summary} onChange={(event) => setForm({ ...form, summary: event.target.value })} />
+                    <Field label="Uraian masalah" htmlFor="summary">
+                        <Textarea id="summary" rows={3} value={form.summary} onChange={(event) => setForm({ ...form, summary: event.target.value })} />
                     </Field>
-                    <Field label="Isi catatan" required htmlFor="content" hint="Terenkripsi. Hanya Guru BK yang dapat membaca.">
+                    <Field label="Teknik konseling yang digunakan dan tindak lanjut" required htmlFor="content" hint="Terenkripsi. Hanya Guru BK yang dapat membaca.">
                         <Textarea id="content" rows={5} value={form.content} onChange={(event) => setForm({ ...form, content: event.target.value })} required />
                     </Field>
                     <label className="flex min-h-[44px] items-center gap-2.5 text-[12px]">
@@ -237,20 +263,48 @@ export default function Notes() {
                             type="checkbox"
                             checked={form.visible_to_student}
                             onChange={(event) => setForm({ ...form, visible_to_student: event.target.checked })}
-                            className="h-5 w-5 accent-[#3f51b5]"
+                            className="h-5 w-5 accent-[#7a4988]"
                         />
-                        Ringkasan dapat dilihat siswa
+                        Jenis dan uraian masalah dapat dilihat siswa
                     </label>
                     <label className="flex min-h-[44px] items-center gap-2.5 text-[12px]">
                         <input
                             type="checkbox"
                             checked={form.is_sensitive}
                             onChange={(event) => setForm({ ...form, is_sensitive: event.target.checked })}
-                            className="h-5 w-5 accent-[#3f51b5]"
+                            className="h-5 w-5 accent-[#7a4988]"
                         />
                         Tandai sensitif (konfirmasi tambahan saat dibuka)
                     </label>
                 </form>
+            </Sheet>
+
+            <Sheet
+                open={Boolean(detail)}
+                onClose={() => setDetail(null)}
+                title="Laporan konseling"
+                footer={<Button variant="outline" className="flex-1 min-h-[44px]" onClick={() => setDetail(null)}>Tutup</Button>}
+            >
+                {detail ? (
+                    <div className="space-y-4">
+                        <div>
+                            <p className="text-[15px] font-bold leading-snug text-[#1e293b]">{detail.note.title}</p>
+                            <p className="mt-0.5 text-[12px] text-[#64748b]">{detail.note.student.name} · {formatDate(detail.note.occurred_at)}</p>
+                        </div>
+                        {detail.data ? (
+                            <dl className="space-y-3 text-[13px]">
+                                <div>
+                                    <dt className="text-[11px] font-bold uppercase tracking-[0.08em] text-[#64748b]">Uraian masalah</dt>
+                                    <dd className="mt-1 whitespace-pre-line leading-relaxed text-[#1e293b]">{detail.data.summary || '—'}</dd>
+                                </div>
+                                <div>
+                                    <dt className="text-[11px] font-bold uppercase tracking-[0.08em] text-[#64748b]">Teknik konseling yang digunakan dan tindak lanjut</dt>
+                                    <dd className="mt-1 whitespace-pre-line leading-relaxed text-[#1e293b]">{detail.data.content}</dd>
+                                </div>
+                            </dl>
+                        ) : <Skeleton rows={3} />}
+                    </div>
+                ) : null}
             </Sheet>
         </AppShell>
     );

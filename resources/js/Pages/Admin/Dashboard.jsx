@@ -56,7 +56,7 @@ export default function Dashboard() {
                                 <span>Siswa nonaktif</span>
                                 <span className="tabular font-semibold">{data.students.inactive}</span>
                             </div>
-                            <div className="rounded-xl bg-[#e8eaf6] p-3 text-[12px] text-[#303f9f]">
+                            <div className="rounded-xl bg-[#f3eaf6] p-3 text-[12px] text-[#643a70]">
                                 Superadmin tidak memiliki akses ke isi jurnal. Semua tindakan tercatat di audit log.
                             </div>
                         </div>

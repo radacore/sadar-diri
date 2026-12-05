@@ -17,6 +17,9 @@ class StudentProfile extends Model
     /** Status siswa dalam keluarga. */
     public const FAMILY_STATUSES = ['kandung', 'angkat', 'tiri', 'wali'];
 
+    /** Jalur masuk saat penerimaan murid baru. */
+    public const ADMISSION_PATHS = ['zonasi', 'afirmasi', 'prestasi', 'mutasi', 'lainnya'];
+
     /** Aturan validasi bersama untuk field kependudukan & keluarga. */
     public const IDENTITY_RULES = [
         'nickname' => ['nullable', 'string', 'max:100'],
@@ -41,6 +44,11 @@ class StudentProfile extends Model
         'previous_school' => ['nullable', 'string', 'max:150'],
         'admission_class' => ['nullable', 'string', 'max:50'],
         'admission_date' => ['nullable', 'date'],
+        'admission_path' => ['nullable', 'in:zonasi,afirmasi,prestasi,mutasi,lainnya'],
+        'kip_recipient' => ['nullable', 'boolean'],
+        'kip_number' => ['nullable', 'string', 'regex:/^[A-Za-z0-9.\/\-\s]{4,30}$/'],
+        'pkh_recipient' => ['nullable', 'boolean'],
+        'pkh_number' => ['nullable', 'string', 'regex:/^[A-Za-z0-9.\/\-\s]{4,30}$/'],
         'father_name' => ['nullable', 'string', 'max:120'],
         'mother_name' => ['nullable', 'string', 'max:120'],
         'parent_address' => ['nullable', 'string', 'max:500'],
@@ -68,6 +76,11 @@ class StudentProfile extends Model
         'dream',
         'admission_class',
         'admission_date',
+        'admission_path',
+        'kip_recipient',
+        'kip_number',
+        'pkh_recipient',
+        'pkh_number',
         'gender',
         'address',
         'phone',
@@ -109,6 +122,10 @@ class StudentProfile extends Model
             'birth_order' => 'integer',
             'published_at' => 'datetime',
             'nik' => 'encrypted',
+            'kip_recipient' => 'boolean',
+            'kip_number' => 'encrypted',
+            'pkh_recipient' => 'boolean',
+            'pkh_number' => 'encrypted',
             'social_media' => 'array',
             'medical_history' => 'encrypted',
             'health_notes' => 'encrypted',
@@ -149,6 +166,22 @@ class StudentProfile extends Model
         foreach (['father_phone', 'mother_phone', 'guardian_phone'] as $key) {
             if (array_key_exists($key, $data)) {
                 $data[$key] = filled($data[$key]) ? trim((string) $data[$key]) : null;
+            }
+        }
+
+        // Nomor kartu bantuan hanya disimpan bila siswa memang penerimanya.
+        foreach (['kip', 'pkh'] as $aid) {
+            if (array_key_exists("{$aid}_recipient", $data)) {
+                $data["{$aid}_recipient"] = (bool) $data["{$aid}_recipient"];
+
+                if (! $data["{$aid}_recipient"]) {
+                    $data["{$aid}_number"] = null;
+                }
+            }
+
+            if (array_key_exists("{$aid}_number", $data)) {
+                $number = preg_replace('/\s+/', ' ', trim((string) $data["{$aid}_number"]));
+                $data["{$aid}_number"] = $number === '' ? null : mb_strtoupper($number);
             }
         }
 

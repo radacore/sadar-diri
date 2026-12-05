@@ -21,7 +21,7 @@ const navigation = {
         { href: '/bk/siswa', label: 'Siswa', icon: 'users', short: 'Siswa' },
         { href: '/bk/refleksi', label: 'Refleksi', icon: 'clock', short: 'Refleksi' },
         { href: '/bk/verifikasi', label: 'Verifikasi', icon: 'check', short: 'Verifikasi' },
-        { href: '/bk/catatan', label: 'Catatan', icon: 'file', short: 'Catatan' },
+        { href: '/bk/catatan', label: 'Laporan Konseling', icon: 'file', short: 'Konseling' },
         { href: '/bk/laporan', label: 'Laporan', icon: 'chart', short: 'Laporan' },
     ],
     superadmin: [
@@ -122,12 +122,12 @@ function NotificationPanel({ announcements, notifications, onOpenAnnouncement, s
                             type="button"
                             onClick={() => onOpenAnnouncement(item)}
                             className={`flex w-full gap-2.5 rounded-2xl p-2.5 text-left transition active:scale-[0.99] ${
-                                item.read_at ? 'bg-white hover:bg-[#f8fafc]' : 'bg-[#eef2ff] hover:bg-[#e8eaf6]'
+                                item.read_at ? 'bg-white hover:bg-[#f8fafc]' : 'bg-[#f5eef7] hover:bg-[#f3eaf6]'
                             }`}
                         >
                             <span
                                 className={`mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full ${
-                                    item.read_at ? 'bg-[#f1f5f9] text-[#64748b]' : 'bg-[#5c73db] text-white'
+                                    item.read_at ? 'bg-[#f1f5f9] text-[#64748b]' : 'bg-[#9a6aa8] text-white'
                                 }`}
                             >
                                 <Icon name="bell" size={15} />
@@ -151,7 +151,7 @@ function NotificationPanel({ announcements, notifications, onOpenAnnouncement, s
                         <div key={item.id} className={`flex gap-2.5 rounded-2xl p-2.5 ${item.read_at ? 'bg-white' : 'bg-[#f1f5f9]'}`}>
                             <span
                                 className={`mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full ${
-                                    item.read_at ? 'bg-[#f1f5f9] text-[#64748b]' : 'bg-[#e8eaf6] text-[#3f51b5]'
+                                    item.read_at ? 'bg-[#f1f5f9] text-[#64748b]' : 'bg-[#f3eaf6] text-[#7a4988]'
                                 }`}
                             >
                                 <Icon name="bell" size={15} />
@@ -373,7 +373,7 @@ export default function AppShell({ children, title, subtitle, actions }) {
     const profileLinks = user?.role === 'student'
         ? [{ href: '/siswa/profil', label: 'Profil diri', icon: 'user' }, { href: '/siswa/privasi', label: 'Privasi & data', icon: 'shield' }]
         : user?.role === 'counselor'
-            ? [{ href: '/bk/refleksi', label: 'Refleksi terbimbing', icon: 'clock' }, { href: '/bk/catatan', label: 'Catatan konseling', icon: 'file' }]
+            ? [{ href: '/bk/refleksi', label: 'Refleksi terbimbing', icon: 'clock' }, { href: '/bk/catatan', label: 'Laporan Konseling', icon: 'file' }]
             : [{ href: '/admin/audit', label: 'Audit log', icon: 'shield' }, { href: '/admin/retensi', label: 'Retensi data', icon: 'target' }];
 
     return (
@@ -384,9 +384,10 @@ export default function AppShell({ children, title, subtitle, actions }) {
                     : 'min-h-dvh max-w-[1440px] gap-6 px-4 pb-[calc(112px+env(safe-area-inset-bottom))] pt-0 lg:p-5 lg:pb-5'
             }`}
         >
+            <div className="sd-portal-bg" aria-hidden="true" />
             {!mobileOnly ? (
             <aside className="sticky top-5 hidden h-[calc(100vh-40px)] min-h-[640px] w-[248px] shrink-0 overflow-hidden rounded-[28px] lg:flex xl:w-[248px]">
-                <div className="flex w-[62px] shrink-0 flex-col items-center gap-2.5 rounded-l-[28px] bg-[#5c73db] pt-[104px]">
+                <div className="flex w-[62px] shrink-0 flex-col items-center gap-2.5 rounded-l-[28px] bg-[#9a6aa8] pt-[104px]">
                     {items.map((item) => (
                         <Link
                             key={item.href}
@@ -404,7 +405,7 @@ export default function AppShell({ children, title, subtitle, actions }) {
                         </Link>
                     ))}
                 </div>
-                <div className="relative flex flex-1 flex-col justify-between overflow-hidden rounded-r-[28px] bg-[#374987]">
+                <div className="relative flex flex-1 flex-col justify-between overflow-hidden rounded-r-[28px] bg-[#4e2d5a]">
                     <div className="flex h-[104px] items-center justify-center pr-3 text-white">
                         <BrandLockup size={34} textSize={19} tone="light" gap={10} />
                     </div>
@@ -466,7 +467,7 @@ export default function AppShell({ children, title, subtitle, actions }) {
                             aria-label="Beranda"
                             aria-current={onHome ? 'page' : undefined}
                             className={`flex h-10 w-10 items-center justify-center rounded-2xl shadow-sm active:scale-95 ${
-                                onHome ? 'bg-[#5c73db] text-white' : 'bg-white text-[#1e293b]'
+                                onHome ? 'bg-[#9a6aa8] text-white' : 'bg-white text-[#1e293b]'
                             }`}
                         >
                             <Icon name="home" size={19} strokeWidth={onHome ? 2.3 : 2} />
@@ -480,7 +481,7 @@ export default function AppShell({ children, title, subtitle, actions }) {
                     >
                         <Icon name="bell" size={19} />
                         {unread > 0 ? (
-                            <span className="absolute -right-1 -top-1 flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-[#dc2626] px-1 text-[9px] font-bold text-white ring-2 ring-[#eceff4]">
+                            <span className="absolute -right-1 -top-1 flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-[#dc2626] px-1 text-[9px] font-bold text-white ring-2 ring-[#f3eff5]">
                                 {unread > 9 ? '9+' : unread}
                             </span>
                         ) : null}
@@ -504,7 +505,7 @@ export default function AppShell({ children, title, subtitle, actions }) {
                         <div className="sd-popover sd-overlay-panel fixed left-1/2 top-[76px] z-50 w-[calc(100%-24px)] max-w-[448px] -translate-x-1/2 rounded-[22px] border border-[#e2e8f0] bg-white p-3 shadow-[0_24px_44px_-16px_rgba(15,23,42,0.28)]">
                             <div className="mb-2 flex items-center justify-between gap-2 px-1">
                                 <p className="text-[13px] font-bold">Notifikasi &amp; Pengumuman</p>
-                                <button type="button" onClick={readAll} className="rounded-full bg-[#e8eaf6] px-2.5 py-1 text-[10.5px] font-semibold text-[#3f51b5]">
+                                <button type="button" onClick={readAll} className="rounded-full bg-[#f3eaf6] px-2.5 py-1 text-[10.5px] font-semibold text-[#7a4988]">
                                     Tandai dibaca
                                 </button>
                             </div>
@@ -534,10 +535,10 @@ export default function AppShell({ children, title, subtitle, actions }) {
                                         href={item.href}
                                         role="menuitem"
                                         className={`flex items-center gap-2.5 rounded-xl px-3 py-2.5 text-[12.5px] transition ${
-                                            isActive(pathname, item.href) ? 'bg-[#e8eaf6] font-semibold text-[#3f51b5]' : 'text-[#1e293b] hover:bg-[#f1f5f9]'
+                                            isActive(pathname, item.href) ? 'bg-[#f3eaf6] font-semibold text-[#7a4988]' : 'text-[#1e293b] hover:bg-[#f1f5f9]'
                                         }`}
                                     >
-                                        <Icon name={item.icon} size={16} className="text-[#3f51b5]" />
+                                        <Icon name={item.icon} size={16} className="text-[#7a4988]" />
                                         {item.label}
                                     </Link>
                                 ))}
@@ -563,13 +564,13 @@ export default function AppShell({ children, title, subtitle, actions }) {
                                 type="button"
                                 onClick={openNotifications}
                                 aria-expanded={notifOpen}
-                                className="relative flex h-10 w-10 items-center justify-center rounded-full bg-white text-[#1e293b] shadow-sm transition hover:bg-[#e8eaf6] hover:text-[#3f51b5]"
+                                className="relative flex h-10 w-10 items-center justify-center rounded-full bg-white text-[#1e293b] shadow-sm transition hover:bg-[#f3eaf6] hover:text-[#7a4988]"
                                 aria-label={`Notifikasi${unread ? `, ${unread} belum dibaca` : ''}`}
                             >
                                 <Icon name="bell" size={19} />
                                 {unread > 0 ? (
                                     <>
-                                        <span className="absolute right-1 top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-[#dc2626] px-1 text-[9px] font-bold text-white ring-2 ring-[#eceff4]">
+                                        <span className="absolute right-1 top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-[#dc2626] px-1 text-[9px] font-bold text-white ring-2 ring-[#f3eff5]">
                                             {unread > 9 ? '9+' : unread}
                                         </span>
                                     </>
@@ -580,7 +581,7 @@ export default function AppShell({ children, title, subtitle, actions }) {
                                 <div className="sd-popover absolute right-0 top-[calc(100%+10px)] z-50 w-[330px] max-w-[calc(100vw-28px)] rounded-[22px] border border-[#e2e8f0] bg-white p-3 shadow-[0_24px_44px_-16px_rgba(15,23,42,0.28)]">
                                     <div className="mb-2 flex items-center justify-between gap-2 px-1">
                                         <p className="text-[13px] font-bold">Notifikasi &amp; Pengumuman</p>
-                                        <button type="button" onClick={readAll} className="rounded-full bg-[#e8eaf6] px-2.5 py-1 text-[10.5px] font-semibold text-[#3f51b5] transition hover:bg-[#d7dcf5]">
+                                        <button type="button" onClick={readAll} className="rounded-full bg-[#f3eaf6] px-2.5 py-1 text-[10.5px] font-semibold text-[#7a4988] transition hover:bg-[#e6d9eb]">
                                             Tandai dibaca
                                         </button>
                                     </div>
@@ -632,7 +633,7 @@ export default function AppShell({ children, title, subtitle, actions }) {
                                                 role="menuitem"
                                                 className="flex items-center gap-2.5 rounded-xl px-3 py-2 text-[12.5px] text-[#1e293b] transition hover:bg-[#f1f5f9]"
                                             >
-                                                <Icon name={link.icon} size={16} className="text-[#3f51b5]" />
+                                                <Icon name={link.icon} size={16} className="text-[#7a4988]" />
                                                 {link.label}
                                             </Link>
                                         ))}
@@ -681,7 +682,7 @@ export default function AppShell({ children, title, subtitle, actions }) {
             >
                 <div
                     ref={navBarRef}
-                    className="relative h-[68px] rounded-[20px] shadow-[0_12px_30px_-6px_rgba(24,34,53,0.35)]"
+                    className="relative h-[68px] rounded-[20px] shadow-[0_12px_30px_-6px_rgba(43,26,51,0.35)]"
                 >
                     {navBar.width > 0 ? (
                         <svg
@@ -712,18 +713,18 @@ export default function AppShell({ children, title, subtitle, actions }) {
                                 </mask>
                             </defs>
                             <g mask="url(#sd-nav-mask)">
-                                <rect width={navBar.width} height={NAV_BAR.height} fill="#374987" />
+                                <rect width={navBar.width} height={NAV_BAR.height} fill="#4e2d5a" />
                                 <path
                                     d={navTopRail(navBar.width)}
                                     fill="none"
-                                    stroke="#5c73db"
+                                    stroke="#9a6aa8"
                                     strokeWidth={6}
                                 />
                                 {navBar.center !== null ? (
                                     <path
                                         d={navNotchPath(navBar.center)}
                                         fill="none"
-                                        stroke="#5c73db"
+                                        stroke="#9a6aa8"
                                         strokeWidth={6}
                                     />
                                 ) : null}
@@ -745,7 +746,7 @@ export default function AppShell({ children, title, subtitle, actions }) {
                                         aria-label={item.label}
                                         className="relative flex h-full flex-1 select-none flex-col items-center justify-end pb-[13px] touch-manipulation"
                                     >
-                                        <span className="mb-[9px] flex h-[34px] w-[34px] items-center justify-center rounded-full bg-[#5c73db] text-white">
+                                        <span className="mb-[9px] flex h-[34px] w-[34px] items-center justify-center rounded-full bg-[#9a6aa8] text-white">
                                             <Icon name={item.icon} size={17} strokeWidth={2.3} />
                                         </span>
                                         <span className="max-w-full truncate px-1 text-[10px] font-bold leading-none text-white">
@@ -787,7 +788,7 @@ export default function AppShell({ children, title, subtitle, actions }) {
                 {activeAnnouncement ? (
                     <div className="space-y-3">
                         <div className="flex flex-wrap items-center gap-2">
-                            <span className="rounded-full bg-[#e8eaf6] px-2.5 py-1 text-[10.5px] font-semibold text-[#3f51b5]">
+                            <span className="rounded-full bg-[#f3eaf6] px-2.5 py-1 text-[10.5px] font-semibold text-[#7a4988]">
                                 Pengumuman
                             </span>
                             <span className="text-[11px] text-[#64748b]">

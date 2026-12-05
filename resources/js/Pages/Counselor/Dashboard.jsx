@@ -147,7 +147,7 @@ export default function Dashboard() {
                                                 </>
                                             }
                                             trailing={
-                                                <span className="flex items-center gap-0.5 text-[11px] font-semibold text-[#3f51b5]">
+                                                <span className="flex items-center gap-0.5 text-[11px] font-semibold text-[#7a4988]">
                                                     Buka
                                                     <Icon name="chevron" size={14} />
                                                 </span>
@@ -174,7 +174,7 @@ export default function Dashboard() {
                                         title={`${formatDate(point.date)}: ${point.active_students} siswa`}
                                     >
                                         <div
-                                            className="w-full rounded-t-[3px] bg-[#3f51b5]"
+                                            className="w-full rounded-t-[3px] bg-[#7a4988]"
                                             style={{ height: `${Math.max(4, (point.active_students / maxTrend) * 100)}%` }}
                                         />
                                     </div>
@@ -199,7 +199,7 @@ export default function Dashboard() {
                                         key={item.id}
                                         href={`/bk/siswa?class_id=${item.id}`}
                                         leading={
-                                            <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[#e8eaf6] text-[#3f51b5]">
+                                            <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[#f3eaf6] text-[#7a4988]">
                                                 <Icon name="users" size={18} />
                                             </span>
                                         }

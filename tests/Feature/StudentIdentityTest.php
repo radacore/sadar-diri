@@ -146,6 +146,7 @@ class StudentIdentityTest extends TestCase
             ->assertJsonPath('data.biodata.nisn', '0086865430')
             ->assertJsonPath('data.biodata.birth_order', 2)
             ->assertJsonPath('data.biodata.previous_school', 'SMP Negeri 1 Bulukumba')
+            ->assertJsonPath('data.biodata.admission_class', 'X IPA 1')
             ->assertJsonPath('data.biodata.admission_date', '2024-07-15')
             ->assertJsonPath('data.biodata.father_name', 'Faharuddin')
             ->assertJsonPath('data.biodata.guardian_phone', '081234567890');
@@ -155,6 +156,63 @@ class StudentIdentityTest extends TestCase
             ->assertOk()
             ->assertJsonPath('data.profile.biodata.mother_name', 'Farida')
             ->assertJsonPath('data.profile.biodata.guardian_occupation', 'Guru');
+    }
+
+    public function test_admission_path_and_social_aid_are_saved_with_encrypted_numbers(): void
+    {
+        $this->actingAs($this->student)
+            ->putJson('/api/student/profile/biodata', [
+                'admission_path' => 'afirmasi',
+                'kip_recipient' => true,
+                'kip_number' => ' u8zx5r ',
+                'pkh_recipient' => false,
+                'pkh_number' => '1234567890',
+            ])
+            ->assertOk();
+
+        $profile = StudentProfile::where('user_id', $this->student->id)->firstOrFail();
+        $this->assertSame('U8ZX5R', $profile->kip_number);
+        // Bukan penerima PKH: nomor yang terkirim tidak disimpan.
+        $this->assertNull($profile->pkh_number);
+        $this->assertStringNotContainsString('U8ZX5R', (string) DB::table('student_profiles')->value('kip_number'));
+
+        $this->actingAs($this->student)
+            ->getJson('/api/student/profile')
+            ->assertOk()
+            ->assertJsonPath('data.biodata.admission_path', 'afirmasi')
+            ->assertJsonPath('data.biodata.kip_recipient', true)
+            ->assertJsonPath('data.biodata.kip_number', 'U8ZX5R')
+            ->assertJsonPath('data.biodata.pkh_recipient', false);
+
+        $this->actingAs($this->counselor)
+            ->getJson('/api/counselor/students/'.$this->student->id.'/overview')
+            ->assertOk()
+            ->assertJsonPath('data.profile.biodata.admission_path', 'afirmasi')
+            ->assertJsonPath('data.profile.biodata.kip_number', 'U8ZX5R');
+
+        $this->actingAs($this->counselor)
+            ->putJson('/api/counselor/students/'.$this->student->id.'/profile/biodata', [
+                'kip_recipient' => false,
+                'pkh_recipient' => true,
+                'pkh_number' => '7301-2024-0001',
+            ])
+            ->assertOk();
+
+        $profile->refresh();
+        $this->assertNull($profile->kip_number);
+        $this->assertSame('7301-2024-0001', $profile->pkh_number);
+    }
+
+    public function test_admission_path_and_aid_numbers_are_validated(): void
+    {
+        $this->actingAs($this->student)
+            ->putJson('/api/student/profile/biodata', [
+                'admission_path' => 'titipan',
+                'kip_recipient' => true,
+                'kip_number' => '<script>',
+            ])
+            ->assertUnprocessable()
+            ->assertJsonValidationErrors(['admission_path', 'kip_number']);
     }
 
     public function test_birth_order_must_be_reasonable(): void
